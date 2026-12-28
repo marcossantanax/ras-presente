@@ -822,19 +822,22 @@ function birthday(dob,years){var d=parseIso(dob);d.setFullYear(d.getFullYear()+y
 function retirementCalc(dob,posse,gender,avTotal,avPol){
   if(!isIso(dob)||!isIso(posse)||posse<=dob)return null;
   var male=gender!=="F";
-  var reqTotal=(male?30:25)*365,reqPol=(male?25:15)*365,td=today();
+  var reqTotal=(male?30:25)*365,reqPol=(male?25:15)*365,reqPolTrans=(male?20:15)*365,td=today();
   var tempoDate=addDays(posse,Math.max(reqTotal-avTotal,reqPol-avPol));
-  function find(minAge){
-    var cands=[td,tempoDate];if(minAge!==null)cands.push(birthday(dob,minAge));
+  var have2021=avTotal+Math.max(0,diffDays(posse,"2022-01-01"));
+  var pedagio=Math.ceil(0.2*Math.max(0,reqTotal-have2021));
+  var tempoDateB=addDays(posse,Math.max(reqTotal+pedagio-avTotal,reqPolTrans-avPol));
+  function find(minAge,tDate){
+    var cands=[td,tDate||tempoDate];if(minAge!==null)cands.push(birthday(dob,minAge));
     return cands.sort().slice(-1)[0];
   }
-  var a=find(male?55:52),b=find(male?50:47);
+  var a=find(55),b=find(50,tempoDateB);
   var had90=avTotal+Math.max(0,diffDays(posse,"2022-01-01"))>=0.9*reqTotal;
   var c=had90?find(null):null;
   var entries=[["A",a],["B",b],["C",c]].filter(function(x){return x[1]})
     .sort(function(x,y){return x[1].localeCompare(y[1])});
   var serviceToday=Math.max(0,diffDays(posse,td));
-  return{a:a,b:b,c:c,had90:had90,tempoDate:tempoDate,reqTotal:reqTotal,reqPol:reqPol,
+  return{a:a,b:b,c:c,had90:had90,tempoDate:tempoDate,pedagio:pedagio,reqTotal:reqTotal,reqPol:reqPol,
     serviceToday:serviceToday,best:entries[0]?entries[0][1]:null,bestLabel:entries[0]?entries[0][0]:null,
     compulsoria:birthday(dob,75),
     faltam:function(d){return d?Math.max(0,diffDays(td,d)):null},
@@ -917,7 +920,7 @@ function aposentarHtml(){
   +'<div class="card" style="border:2px dashed var(--warn)" id="ppp-card"></div>'
   +'<p class="tiny muted" style="font-weight:600;line-height:1.65;margin:0">'
   +'<b>Regra básica:</b> policial penal que ingressou na carreira até 31/12/2021 pode se aposentar pela transição da '
-  +'EC 90/2021, art. 5º (cenário B), com integralidade e paridade na opção formal; quem ingressou depois segue a '
+  +'EC 90/2021, art. 5º, §11º (cenário B): 50 anos + pedágio de 20% do tempo que faltava em 31/12/2021, com integralidade e paridade na opção formal; quem ingressou depois segue a '
   +'LC 195/2021 (55 anos, cenário A). Tempo militar das Forças Armadas conta como natureza policial. '
   +'<b>Abono de permanência:</b> só a partir da data em que completar todos os requisitos e optar por continuar '
   +'trabalhando (LC 195/2021, art. 19) — é a mesma data da melhor previsão acima. Estimativa: confirme no RH/Rioprevidência.</p>'
@@ -1166,10 +1169,11 @@ function renderScenarios(calc,chain){
       +'</p></div>';
   }
   h+=scenarioHtml("Cenário A — Regra geral",calc.a,calc.faltam(calc.a),
-      d.gender==="F"?"52 anos · 25 de contribuição · 15 policial":"55 anos · 30 de contribuição · 25 policial")
+      d.gender==="F"?"55 anos · 25 de contribuição · 15 policial (LC 195/2021)":"55 anos · 30 de contribuição · 25 policial (LC 195/2021)")
     +scenarioHtml("Cenário B — EC nº 90/2021 (RJ)",calc.b,calc.faltam(calc.b),
-      d.gender==="F"?"47 anos · 25 de contribuição · 15 policial"
-        :"50 anos · 30 de contribuição · 25 policial · integralidade/paridade na opção")
+      (d.gender==="F"?"50 anos · 25 de contribuição · 15 policial"
+        :"50 anos · 30 de contribuição · 20 policial")
+      +" · pedágio de 20% ("+num(calc.pedagio)+" dias) · integralidade/paridade na opção")
     +scenarioHtml("Cenário C — EC nº 91/2022",calc.c,calc.faltam(calc.c),
       calc.had90?"Sem idade mínima — 90% do tempo total já cumpridos em 01/01/2022"
         :"Sem idade mínima, mas exige 90% do tempo total cumpridos em 01/01/2022 (não atingido nos dados atuais)")
