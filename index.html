@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>RAS Presente — versão independente</title>
+<style>
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --panel2:#f4f7fb; --line:#d7e0ec;
+  --text:#0f172a; --muted:#5b6b82; --faint:#8494ab;
+  --indigo:#4f46e5; --indigo-soft:#e3e6fd; --ok:#059669; --ok-soft:#d9f2e7;
+  --warn:#b45309; --warn-soft:#fdeecb; --bad:#be123c; --bad-soft:#fde3ea;
+  --teal-soft:#d7f0ec; --shadow:0 10px 30px rgba(15,23,42,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f172a; --panel:#1b2740; --panel2:#16203a; --line:#31415f;
+    --text:#f1f5f9; --muted:#a7b4c8; --faint:#7c8da6;
+    --indigo:#6366f1; --indigo-soft:#2a2f5e; --ok:#34d399; --ok-soft:#123a30;
+    --warn:#fbbf24; --warn-soft:#40330f; --bad:#fb7185; --bad-soft:#451b2a;
+    --teal-soft:#123c3a; --shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:700 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:40px}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+.up{text-transform:uppercase}
+.muted{color:var(--muted)} .small{font-size:11px} .tiny{font-size:10px}
+.lbl{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 5px}
+.inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+  padding:10px 12px;font-weight:700;color:var(--text)}
+.inp:focus{border-color:var(--indigo);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;
+  padding:10px 14px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--indigo)}
+.btn.grey{background:#475569}.btn.teal{background:#0d9488}.btn.rose{background:#e11d48}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.block{width:100%;padding:14px}
+.btn:disabled{opacity:.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.note{border-radius:12px;padding:10px 12px;font-size:11.5px;font-weight:600;line-height:1.55}
+.note.warn{background:var(--warn-soft);border:1px solid var(--warn);color:var(--text)}
+.note.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.note.info{background:var(--indigo-soft);border:1px solid var(--indigo)}
+.note.bad{background:var(--bad-soft);border:1px solid var(--bad)}
+.note a{color:var(--indigo);font-weight:900}
+@media (prefers-color-scheme: dark){.note a{color:#a5b4fc}}
+/* topo */
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+.toprow{display:flex;align-items:center;gap:8px;padding:10px 0 8px}
+.brand{font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--indigo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next{font-size:12.5px;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;min-width:42px;border-radius:11px;background:var(--panel);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;font-weight:900;font-size:13px;color:var(--text)}
+.iconbtn.folga{background:var(--teal-soft);color:var(--ok);border-color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:2px 0 12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center}
+.stat b{display:block;font-size:14px;font-variant-numeric:tabular-nums;word-break:break-all}
+.stat span{font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.stat.warn{border-color:var(--bad);background:var(--bad-soft)} .stat.warn b{color:var(--bad)}
+main{padding:14px 0 110px}
+.toast{width:100%;text-align:left;border:1px solid var(--indigo);background:var(--indigo-soft);color:var(--text);
+  border-radius:12px;padding:10px 12px;font-size:12px;font-weight:900;text-transform:uppercase;margin-bottom:12px}
+/* agenda */
+.monthrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.monthrow h2{margin:0;font-size:17px;font-weight:900;letter-spacing:.14em}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10px;font-weight:900;
+  letter-spacing:.1em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{min-height:72px;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:4px 3px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;color:var(--text)}
+.day.today{border-color:var(--indigo);background:var(--indigo-soft)}
+.day .n{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.chip{width:100%;border-radius:5px;padding:2px 3px;font-size:8px;font-weight:900;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.chip.done{opacity:.55}.chip.hol{background:#9f1239}
+.k-plantao{background:#ea580c}.k-ras{background:#2563eb}.k-presente{background:#0891b2}
+.k-ferias{background:#0d9488}.k-le{background:#0f766e}.k-dispensa{background:#0284c7}.k-outro{background:#475569}
+.more{font-size:9px;font-weight:900;color:var(--faint)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.quick button{border-radius:13px;padding:15px 4px;color:#fff;font-size:12.5px;font-weight:900;text-transform:uppercase}
+/* navegação inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+nav.tabs button{padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+nav.tabs button[aria-pressed="true"]{color:var(--indigo)}
+nav.tabs svg{width:21px;height:21px}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(2,6,23,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);color:var(--text);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
+  border-radius:22px 22px 0 0;border:1px solid var(--line);padding:16px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:var(--shadow)}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:22px}}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheethead h3{margin:0;font-size:14px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.x{min-width:40px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-weight:900;color:var(--text)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.one{grid-template-columns:1fr}
+.opts button{border-radius:12px;padding:13px 6px;color:#fff;font-size:11.5px;font-weight:900;text-transform:uppercase}
+.opts button.sel{box-shadow:0 0 0 3px var(--text) inset}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.ev{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:11px 12px}
+.ev.cancelled{opacity:.5}
+.ev h4{margin:0;font-size:13.5px;font-weight:900;text-transform:uppercase;word-break:break-word}
+.tag{flex:0 0 auto;border-radius:6px;padding:3px 7px;font-size:9px;font-weight:900;color:#fff;text-transform:uppercase}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.acts button{border-radius:9px;padding:8px 11px;font-size:10px;font-weight:900;text-transform:uppercase;color:#fff;background:#475569;min-height:36px}
+.acts .ok{background:#059669}.acts .bad{background:#be123c}.acts .dark{background:#1e293b}
+/* onboarding */
+.onb{max-width:440px;margin:0 auto;padding:44px 4px 30px;display:flex;flex-direction:column;gap:20px}
+.onb h1{margin:4px 0 6px;font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.15}
+.turmas{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.turmas button{border-radius:15px;padding:19px 6px;background:var(--panel);border:1px solid var(--line);
+  font-size:15px;font-weight:900;text-transform:uppercase;color:var(--text)}
+.turmas button[aria-pressed="true"]{background:#ea580c;color:#fff;border-color:#ea580c}
+.turmas .adm{grid-column:1/-1;padding:15px 6px}
+/* carteira / aposentar */
+.money{font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+.fin{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);
+  border-radius:13px;padding:10px 12px}
+.fin .grow{flex:1;min-width:0}.fin h4{margin:0;font-size:12.5px;font-weight:900;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{border:1.5px solid var(--indigo);background:var(--indigo-soft);border-radius:18px;padding:18px 14px;text-align:center}
+.live .big{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0}
+.bar{height:9px;border-radius:99px;background:var(--panel);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--indigo);border-radius:99px;transition:width .45s ease}
+.barlbl{display:flex;justify-content:space-between;font-size:10px;font-weight:900;text-transform:uppercase;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pill{border-radius:99px;padding:5px 10px;font-size:10px;font-weight:900;text-transform:uppercase;
+  background:var(--panel);color:var(--faint);border:1px solid var(--line)}
+.pill.on{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.pill.alert{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.scen{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scen h4{margin:0;font-size:13px;font-weight:900}
+.scen .when{text-align:right;flex:0 0 auto}
+.scen .when b{font-size:15px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border-radius:12px;padding:12px;background:var(--panel2);border:1px solid var(--line);
+  font-weight:900;text-transform:uppercase;font-size:12px;color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.duo{display:grid;gap:9px}@media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mbox{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:8px 4px;text-align:center}
+.mbox b{display:block;font-size:14px}
+.mbox.ped{border-color:var(--warn);background:var(--warn-soft)}
+.mbox.gen{border-color:var(--ok);background:var(--ok-soft)}
+.err{color:var(--bad);font-size:12px;font-weight:900;text-transform:uppercase}
+h3.sec{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 9px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* RAS Presente — versão independente.
+   Arquivo único: funciona sem conta e sem internet. Os dados ficam salvos
+   neste aparelho/navegador (localStorage). Use Configurações para baixar
+   o arquivo do app, exportar para a agenda do telefone (.ics) e fazer
+   backup dos dados. */
+var MONTHS=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];
+var KIND_LABEL={plantao:"Plantão",ras:"RAS",presente:"Presente",ferias:"Férias",le:"L.E.",dispensa:"Dispensa",outro:"Outro"};
+var LS_KEY="ras-presente-independente-v1";
+
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parseIso(s){return new Date(s+"T12:00:00")}
+function isIso(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||"")&&!isNaN(parseIso(s).getTime())}
+function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
+function diffDays(a,b){return Math.round((parseIso(b)-parseIso(a))/86400000)}
+function fmt(s){return isIso(s)?s.split("-").reverse().join("/"):"—"}
+function today(){return iso(new Date())}
+function brl(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function num(n){return Number(n).toLocaleString("pt-BR")}
+function centsOf(v){return Math.round((parseFloat(String(v).replace(",","."))||0)*100)}
+function approx(d){var y=Math.floor(d/365),m=Math.floor((d%365)/30),r=d-y*365-m*30,p=[];
+  if(y)p.push(y+(y===1?" ano":" anos"));if(m)p.push(m+(m===1?" mês":" meses"));if(r)p.push(r+(r===1?" dia":" dias"));
+  return p.length?"≈ "+p.join(", "):""}
+
+/* Escala 24x72: sequência de turmas ancorada em 19/06/2026 (T2). */
+function turmaOf(dateStr){
+  var seq=["T2","T3","T4","T1"];
+  var diff=diffDays("2026-06-19",dateStr);
+  return seq[((diff%4)+4)%4];
+}
+/* Feriados: fixos + móveis pela Páscoa (Carnaval, Sexta Santa, Corpus Christi). */
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+  g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,
+  m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return iso(new Date(y,mo-1,da))}
+function feriado(dateStr){
+  var fixed={"01-01":"ANO NOVO","04-21":"TIRADENTES","04-23":"SÃO JORGE","05-01":"TRABALHADOR",
+    "09-07":"INDEPENDÊNCIA","10-12":"N. SRA. APARECIDA","11-02":"FINADOS","11-15":"REPÚBLICA",
+    "11-20":"CONSC. NEGRA","12-25":"NATAL"};
+  if(fixed[dateStr.slice(5)])return fixed[dateStr.slice(5)];
+  var y=Number(dateStr.slice(0,4)),e=easter(y);
+  if(dateStr===addDays(e,-47))return"CARNAVAL";
+  if(dateStr===addDays(e,-2))return"SEXTA SANTA";
+  if(dateStr===addDays(e,60))return"CORPUS CHRISTI";
+  return null;
+}
+
+/* ---------- estado ---------- */
+function defaultState(){return{
+  settings:{turma:null,turmaSince:null,rasCents:60485,p8Cents:53200,p12Cents:68321,
+    folgasSaldo:0,dob:null,posse:null,gender:"M"},
+  events:[],finances:[],averbacoes:[],dayNotes:{},
+  ppp:{specialStart:null,specialEnd:"2019-11-13",factor:1.4},nextId:1};
+}
+var storageOk=true;
+function load(){
+  try{var raw=localStorage.getItem(LS_KEY);if(raw){var s=JSON.parse(raw);
+    var d=defaultState();s.settings=Object.assign(d.settings,s.settings||{});
+    s.ppp=Object.assign(d.ppp,s.ppp||{});return Object.assign(d,s);}}
+  catch(e){storageOk=false}
+  return defaultState();
+}
+var S=load();
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){storageOk=false}}
+function nid(){return S.nextId++}
+
+var ui={tab:"agenda",cursor:(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})(),
+  modal:null,notice:"",resetStep:0,showExample:false};
+var draft=null; /* campos da aba Aposentar em digitação */
+function initDraft(){
+  draft={dob:S.settings.dob||"",posse:S.settings.posse||"",gender:S.settings.gender==="F"?"F":"M",
+    avDesc:"",avDays:"",avPol:true,avStart:"",avEnd:"",
+    pppStart:S.ppp.specialStart&&S.ppp.specialStart!==S.settings.posse?S.ppp.specialStart:"",
+    pppEnd:S.ppp.specialEnd||"2019-11-13",pppFactor:String(S.ppp.factor)};
+}
+
+function numbering(){
+  var map={},byMonth={};
+  S.events.filter(function(e){return(e.kind==="ras"||e.kind==="presente")&&e.status!=="cancelado"})
+    .forEach(function(e){var k=e.date.slice(0,7);(byMonth[k]=byMonth[k]||[]).push(e)});
+  Object.keys(byMonth).forEach(function(k){
+    byMonth[k].sort(function(a,b){return(a.date+a.startTime).localeCompare(b.date+b.startTime)})
+      .forEach(function(e,i){map[e.id]=i+1});
+  });
+  return map;
+}
+function occursOn(ev,dateStr){
+  if(ev.status==="cancelado")return false;
+  if(dateStr>=ev.date&&dateStr<addDays(ev.date,ev.durationDays||1))return true;
+  if(ev.repeatEvery&&dateStr>ev.date)return diffDays(ev.date,dateStr)%ev.repeatEvery===0;
+  return false;
+}
+function absentOn(dateStr){
+  return S.events.some(function(e){return(e.kind==="ferias"||e.kind==="le"||e.kind==="dispensa")&&occursOn(e,dateStr)});
+}
+function isPlantaoDay(dateStr){
+  var t=S.settings.turma;
+  return t&&t!=="ADM"&&turmaOf(dateStr)===t&&!absentOn(dateStr);
+}
+function notice(msg){ui.notice=msg;render()}
+
+/* ---------- render principal ---------- */
+var ICONS={
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
+  landmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18Z"/></svg>'};
+
+function render(){
+  var app=$("#app");
+  if(!S.settings.turma||!S.settings.turmaSince){app.innerHTML=onboardingHtml();bindOnboarding();return}
+  var nums=numbering();
+  var mk=ui.cursor.y+"-"+pad(ui.cursor.m+1);
+  var extras=S.events.filter(function(e){return e.date.indexOf(mk)===0&&(e.kind==="ras"||e.kind==="presente")&&e.status!=="cancelado"});
+  var hours=extras.reduce(function(s,e){return s+(e.hours||0)},0);
+  var value=extras.reduce(function(s,e){return s+(e.valueCents||0)},0);
+  var next=S.events.filter(function(e){return(e.kind==="ras"||e.kind==="presente")&&e.status==="ativo"&&e.date>=today()})
+    .sort(function(a,b){return(a.date+a.startTime).localeCompare(b.date+b.startTime)})[0];
+  var html='<header class="top"><div class="wrap"><div class="toprow">'
+    +'<div style="flex:1;min-width:0"><div class="brand">RAS PRESENTE · INDEPENDENTE</div>'
+    +'<div class="next">'+(next?("Próximo: "+pad(nums[next.id]||0)+" "+esc(next.title)+" · "+fmt(next.date).slice(0,5)+" "+esc(next.startTime)):"Sem extra futuro lançado")+'</div></div>'
+    +'<button class="iconbtn" data-act="proximos" aria-label="Próximos eventos">☰</button>'
+    +'<button class="iconbtn folga" data-act="folgas" aria-label="Folga compensatória">🎁 '+S.settings.folgasSaldo+'</button>'
+    +'<button class="iconbtn" data-act="config" aria-label="Configurações">⚙</button></div>';
+  if(ui.tab==="agenda"){
+    html+='<div class="stats">'
+      +stat("Extras",extras.length+"/10",extras.length>10)
+      +stat("Trabalhado",hours+"H",false)
+      +stat("Restante",Math.max(0,120-hours)+"H",hours>120)
+      +stat("Acumulado",brl(value),false)+'</div>';
+  }
+  html+='</div></header><main class="wrap">';
+  if(ui.notice)html+='<button class="toast" data-act="dismiss">'+esc(ui.notice)+' <span class="muted">(tocar p/ fechar)</span></button>';
+  if(ui.tab==="agenda")html+=agendaHtml(nums);
+  else if(ui.tab==="carteira")html+=carteiraHtml(nums);
+  else html+=aposentarHtml();
+  html+='</main>'
+    +'<nav class="tabs"><div class="wrap">'
+    +tabBtn("agenda","Agenda",ICONS.cal)+tabBtn("carteira","Carteira",ICONS.wallet)+tabBtn("aposentar","Aposentar",ICONS.landmark)
+    +'</div></nav>'
+    +'<div id="modal-root"></div>'
+    +'<input type="file" id="import-file" accept="application/json,.json" hidden>';
+  app.innerHTML=html;
+  if(ui.tab==="aposentar"){if(!draft)initDraft();bindAposentar();updateAposentar()}
+  if(ui.modal)renderModal();
+}
+function stat(label,value,warn){
+  return '<div class="stat'+(warn?" warn":"")+'"><span>'+label+'</span><b>'+esc(value)+'</b></div>';
+}
+function tabBtn(key,label,icon){
+  return '<button data-act="tab" data-tab="'+key+'" aria-pressed="'+(ui.tab===key)+'">'+icon+label+'</button>';
+}
+
+/* ---------- primeira tela: só turma + data de início ---------- */
+var onb={turma:"",date:""};
+function onboardingHtml(){
+  var mis=onb.turma&&onb.turma!=="ADM"&&isIso(onb.date)&&turmaOf(onb.date)!==onb.turma;
+  var h='<main class="wrap"><form class="onb" id="onb-form">'
+    +'<div><div class="brand">RAS PRESENTE · VERSÃO INDEPENDENTE</div>'
+    +'<h1>Qual é a sua turma?</h1>'
+    +'<p class="muted" style="font-weight:600">Hoje ('+fmt(today())+') é plantão da '+turmaOf(today())+' na sequência 24x72. '
+    +'Sem conta e sem internet: seus dados ficam neste aparelho.</p></div>'
+    +'<div class="turmas" role="group" aria-label="Escolher a turma">';
+  ["T1","T2","T3","T4"].forEach(function(t){
+    h+='<button type="button" data-onb-turma="'+t+'" aria-pressed="'+(onb.turma===t)+'">Turma '+t.slice(1)+'</button>';
+  });
+  h+='<button type="button" class="adm" data-onb-turma="ADM" aria-pressed="'+(onb.turma==="ADM")+'">ADM / Expediente</button></div>'
+    +'<div><label class="lbl" for="onb-date">Data que você começou nesta turma</label>'
+    +'<input class="inp" id="onb-date" type="date" value="'+esc(onb.date)+'">'
+    +'<p class="small muted" style="font-weight:600;margin:7px 0 0">Se lembrar, informe o dia do primeiro plantão nela. '
+    +'É dessa data que o app conta os meses de 8 plantões da folga (dispensa) compensatória.</p>';
+  if(mis)h+='<p class="note warn" style="margin-top:10px">Atenção: '+fmt(onb.date)+' não cai em dia de plantão da '
+    +onb.turma+' na sequência 24x72 (nesse dia é plantão da '+turmaOf(onb.date)+'). Se foi o dia em que você se apresentou na turma, pode continuar assim mesmo.</p>';
+  h+='</div><p class="err" id="onb-err" role="alert"></p>'
+    +'<button class="btn block" type="submit">Entrar</button></form></main>';
+  return h;
+}
+function bindOnboarding(){
+  document.querySelectorAll("[data-onb-turma]").forEach(function(b){
+    b.addEventListener("click",function(){onb.turma=b.getAttribute("data-onb-turma");render()});
+  });
+  var d=$("#onb-date");
+  d.addEventListener("change",function(){onb.date=d.value;render();var n=$("#onb-date");if(n)n.focus()});
+  $("#onb-form").addEventListener("submit",function(e){
+    e.preventDefault();onb.date=$("#onb-date").value;
+    var err=$("#onb-err");
+    if(!onb.turma){err.textContent="Escolha a sua turma.";return}
+    if(!isIso(onb.date)){err.textContent="Informe a data que você começou nesta turma.";return}
+    S.settings.turma=onb.turma;S.settings.turmaSince=onb.date;save();ui.tab="agenda";render();
+  });
+}
+
+/* ---------- agenda ---------- */
+function agendaHtml(nums){
+  var y=ui.cursor.y,m=ui.cursor.m;
+  var first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+  var h='<section><div class="monthrow">'
+    +'<button class="iconbtn" data-act="month" data-n="-1" aria-label="Mês anterior">‹</button>'
+    +'<h2>'+MONTHS[m]+' '+y+'</h2>'
+    +'<button class="iconbtn" data-act="month" data-n="1" aria-label="Próximo mês">›</button></div>'
+    +'<div class="dow">'+["DOM","SEG","TER","QUA","QUI","SEX","SÁB"].map(function(d){return"<div>"+d+"</div>"}).join("")+'</div>'
+    +'<div class="grid">';
+  for(var i=0;i<first.getDay();i++)h+='<div></div>';
+  for(var d=1;d<=days;d++){
+    var date=iso(new Date(y,m,d));
+    var evs=S.events.filter(function(e){return occursOn(e,date)});
+    var hol=feriado(date),note=S.dayNotes[date];
+    h+='<button class="day'+(date===today()?" today":"")+'" data-act="day" data-date="'+date+'" aria-label="Dia '+fmt(date)+'">'
+      +'<span class="n">'+d+(note?" •":"")+'</span>';
+    if(hol)h+='<span class="chip hol">'+hol+'</span>';
+    if(isPlantaoDay(date))h+='<span class="chip k-plantao">Plantão</span>';
+    evs.slice(0,3).forEach(function(e){
+      h+='<span class="chip k-'+e.kind+(e.status==="concluido"?" done":"")+'">'
+        +(nums[e.id]?pad(nums[e.id])+" ":"")+esc(e.title)+(e.status==="concluido"?" ✓":"")+'</span>';
+    });
+    if(evs.length>3)h+='<span class="more">+'+(evs.length-3)+'</span>';
+    h+='</button>';
+  }
+  h+='</div><div class="quick">'
+    +'<button class="k-plantao" data-act="new" data-kind="plantao">Plantão</button>'
+    +'<button class="k-ras" data-act="new" data-kind="ras">RAS</button>'
+    +'<button class="k-presente" data-act="new" data-kind="presente">Presente</button>'
+    +'<button class="k-outro" data-act="new" data-kind="outro">Outro</button></div>'
+    +'<p class="tiny muted up" style="margin-top:12px;line-height:1.6">Toque num dia para ver, concluir, cancelar '
+    +'(renumera os seguintes) ou lançar evento. Cancelamento de extra: até 12h antes do início.</p></section>';
+  return h;
+}
+
+/* ---------- modais ---------- */
+function openModal(m){ui.modal=m;renderModal()}
+function closeModal(){ui.modal=null;render()}
+function renderModal(){
+  var root=$("#modal-root");if(!root)return;
+  if(!ui.modal){root.innerHTML="";return}
+  var m=ui.modal,body="",title="";
+  if(m.type==="day"){title="Opções do dia · "+fmt(m.date);body=dayHtml(m)}
+  else if(m.type==="form"){title=(m.id?"Editar · ":"Configurar · ")+(m.group==="outro"?"Outro / afastamento":KIND_LABEL[m.group]);body=formHtml(m)}
+  else if(m.type==="proximos"){title="Próximos eventos";body=proximosHtml()}
+  else if(m.type==="folgas"){title="Folga compensatória · Res. 1.137/2026";body=folgasHtml()}
+  else if(m.type==="config"){title="Configurações";body=configHtml()}
+  root.innerHTML='<div class="overlay" data-act="overlay"><div class="sheet" role="dialog" aria-label="'+esc(title)+'">'
+    +'<div class="sheethead"><h3>'+esc(title)+'</h3><button class="x" data-act="close" aria-label="Fechar">✕</button></div>'
+    +body+'</div></div>';
+  if(m.type==="form")bindForm(m);
+  if(m.type==="config")bindConfig();
+  if(m.type==="folgas")bindFolgas();
+}
+
+function dayHtml(m){
+  var nums=numbering(),date=m.date;
+  var evs=S.events.filter(function(e){return occursOn(e,date)||(e.date===date&&e.status==="cancelado")});
+  var hol=feriado(date);
+  var h='<p class="small muted up" style="margin:0 0 12px">Plantão do dia: '+turmaOf(date)
+    +(S.settings.turma===turmaOf(date)?" (sua turma)":"")+(hol?" · Feriado: "+hol:"")+'</p>';
+  if(!evs.length)h+='<p class="small muted up">Dia livre.</p>';
+  h+='<div class="stack" style="gap:9px">';
+  evs.forEach(function(e){
+    var start=new Date(e.date+"T"+(e.startTime||"08:00")+":00");
+    var hTo=(start-Date.now())/3600000;
+    var late=(e.kind==="ras"||e.kind==="presente")&&e.status==="ativo"&&hTo<12&&hTo>-24;
+    h+='<div class="ev'+(e.status==="cancelado"?" cancelled":"")+'">'
+      +'<div style="display:flex;justify-content:space-between;gap:9px"><div style="min-width:0">'
+      +'<h4>'+(nums[e.id]?pad(nums[e.id])+" ":"")+esc(e.title)+'</h4>'
+      +'<p class="tiny muted up" style="margin:3px 0 0">'+KIND_LABEL[e.kind]+' · '+esc(e.startTime)+' · '+(e.hours||0)+'h'
+      +(e.valueCents?" · "+brl(e.valueCents):"")+((e.durationDays||1)>1?" · "+e.durationDays+" dias":"")+' · '+esc(e.status)+'</p>'
+      +(e.obs?'<p class="small muted" style="margin:5px 0 0;font-weight:600">'+esc(e.obs)+'</p>':"")
+      +(late?'<p class="tiny" style="margin:5px 0 0;color:var(--bad);font-weight:900">⚠ FALTAM MENOS DE 12H — FORA DO PRAZO DE CANCELAMENTO.</p>':"")
+      +'</div><span class="tag k-'+e.kind+'">'+KIND_LABEL[e.kind]+'</span></div>'
+      +'<div class="acts">';
+    if(e.status==="ativo")h+='<button class="ok" data-act="ev-status" data-id="'+e.id+'" data-s="concluido">✓ Concluir</button>';
+    else h+='<button data-act="ev-status" data-id="'+e.id+'" data-s="ativo">↺ Reativar</button>';
+    if(e.status==="ativo")h+='<button class="bad" data-act="ev-cancel-ask" data-id="'+e.id+'">⊘ Cancelar</button>';
+    h+='<button data-act="ev-edit" data-id="'+e.id+'">✎ Editar</button>'
+      +'<button class="dark" data-act="ev-delete" data-id="'+e.id+'">🗑 Apagar</button></div>';
+    if(m.confirmCancel===e.id){
+      h+='<div class="note bad" style="margin-top:9px"><b>Cancelar este extra?</b> Os seguintes serão renumerados.'
+        +(late?" Atenção: menos de 12h para o início.":"")
+        +'<div style="display:flex;gap:8px;margin-top:9px">'
+        +'<button class="btn rose" data-act="ev-status" data-id="'+e.id+'" data-s="cancelado">Sim, cancelar</button>'
+        +'<button class="btn grey" data-act="ev-cancel-back">Voltar</button></div></div>';
+    }
+    h+='</div>';
+  });
+  h+='</div>'
+    +'<div style="margin-top:16px"><label class="lbl" for="day-note">Observação do dia</label>'
+    +'<div style="display:flex;gap:8px"><input class="inp" id="day-note" value="'+esc(S.dayNotes[date]||"")+'" placeholder="Ex.: levar fardamento reserva">'
+    +'<button class="btn" data-act="note-save" data-date="'+date+'">Salvar</button></div></div>'
+    +'<p class="lbl" style="margin-top:16px">Adicionar evento rápido</p>'
+    +'<div class="quick" style="margin-top:0">'
+    +'<button class="k-plantao" data-act="new" data-kind="plantao" data-date="'+date+'">Plantão</button>'
+    +'<button class="k-ras" data-act="new" data-kind="ras" data-date="'+date+'">RAS</button>'
+    +'<button class="k-presente" data-act="new" data-kind="presente" data-date="'+date+'">Presente</button>'
+    +'<button class="k-outro" data-act="new" data-kind="outro" data-date="'+date+'">Outro</button></div>';
+  return h;
+}
+
+/* Formulário: ao apertar RAS/Presente/Plantão/Outro, aparecem só as opções
+   equivalentes. "Outro" mostra o que não aparece nos demais: férias,
+   dispensa, licença especial e compromisso. */
+var formState=null;
+function groupOf(kind){return(kind==="ras"||kind==="presente"||kind==="plantao")?kind:"outro"}
+function openForm(kind,date,ev){
+  var group=groupOf(ev?ev.kind:kind);
+  formState={kind:ev?ev.kind:kind,group:group,
+    date:ev?ev.date:(date||today()),startTime:ev?ev.startTime:"08:00",
+    title:ev?ev.title:"",obs:ev?ev.obs:"",hours:ev?ev.hours:12,
+    value:ev?String(ev.valueCents/100):"",durationDays:ev?(ev.durationDays||1):1,repeat:""};
+  ui.modal={type:"form",group:group,id:ev?ev.id:null};
+  renderModal();
+}
+function formHtml(m){
+  var s=S.settings,f=formState;
+  var opts="";
+  if(m.group==="ras"){
+    opts='<button type="button" class="k-ras" data-preset="ras|RAS DIURNO|'+s.rasCents+'|12|08:00|1">☀ RAS diurno 08–20h</button>'
+       +'<button type="button" style="background:#1d4ed8" data-preset="ras|RAS NOTURNO|'+s.rasCents+'|12|20:00|1">☾ RAS noturno 20–08h</button>';
+  }else if(m.group==="presente"){
+    opts='<button type="button" class="k-presente" data-preset="presente|PRESENTE 8H|'+s.p8Cents+'|8|08:00|1">Presente 8 horas</button>'
+       +'<button type="button" style="background:#0e7490" data-preset="presente|PRESENTE 12H|'+s.p12Cents+'|12|08:00|1">Presente 12 horas</button>';
+  }else if(m.group==="plantao"){
+    opts='<button type="button" class="k-plantao" data-preset="plantao|PLANTÃO|0|24|08:00|1">Plantão 24h</button>';
+  }else{
+    opts='<button type="button" class="k-ferias" data-preset="ferias|FÉRIAS|0|0|08:00|30">Férias 30d</button>'
+       +'<button type="button" class="k-dispensa" data-preset="dispensa|DISPENSA COMPENSATÓRIA|0|0|08:00|1">Dispensa 1 plantão</button>'
+       +'<button type="button" class="k-le" data-preset="le|L.E. 30 DIAS|0|0|08:00|30">Licença especial 30d</button>'
+       +'<button type="button" class="k-le" data-preset="le|L.E. 60 DIAS|0|0|08:00|60">Licença especial 60d</button>'
+       +'<button type="button" style="background:#115e59" data-preset="le|L.E. 90 DIAS|0|0|08:00|90">Licença especial 90d</button>'
+       +'<button type="button" class="k-outro" data-preset="outro|COMPROMISSO|0|0|08:00|1">Outro / compromisso</button>';
+  }
+  return '<form id="ev-form" class="stack">'
+    +'<div><p class="lbl">Opções de '+(m.group==="outro"?"outro / afastamento":KIND_LABEL[m.group])+'</p>'
+    +'<div class="opts'+(m.group==="plantao"?" one":"")+'">'+opts+'</div></div>'
+    +'<div id="le-info"></div>'
+    +'<div class="row2"><div><label class="lbl" for="ev-date">Data inicial</label>'
+    +'<input class="inp" id="ev-date" type="date" value="'+esc(f.date)+'"></div>'
+    +'<div><label class="lbl" for="ev-time">Hora de início</label>'
+    +'<input class="inp" id="ev-time" type="time" value="'+esc(f.startTime)+'"></div></div>'
+    +'<div><label class="lbl" for="ev-title">Identificação / título (unidade)</label>'
+    +'<input class="inp" id="ev-title" value="'+esc(f.title)+'" placeholder="Ex.: CAMPO GRANDE PRESENTE"></div>'
+    +'<div class="row3"><div><label class="lbl" for="ev-hours">Horas</label>'
+    +'<input class="inp" id="ev-hours" type="number" min="0" max="48" value="'+esc(f.hours)+'"></div>'
+    +'<div><label class="lbl" for="ev-value">Valor R$</label>'
+    +'<input class="inp" id="ev-value" type="number" min="0" step="0.01" value="'+esc(f.value)+'"></div>'
+    +'<div><label class="lbl" for="ev-dur">Dias corridos</label>'
+    +'<input class="inp" id="ev-dur" type="number" min="1" max="365" value="'+esc(f.durationDays)+'"></div></div>'
+    +(m.id?"":'<div><label class="lbl" for="ev-repeat">Repetição automática (a cada X dias, vazio = não repetir)</label>'
+      +'<input class="inp" id="ev-repeat" type="number" min="1" max="90" placeholder="Ex.: 4"></div>')
+    +'<div><label class="lbl" for="ev-obs">Observação (opcional)</label>'
+    +'<input class="inp" id="ev-obs" value="'+esc(f.obs)+'"></div>'
+    +'<p class="err" id="ev-err" role="alert"></p>'
+    +'<button class="btn block" type="submit">Confirmar e salvar</button></form>';
+}
+var LE_INFO='<div class="note" style="background:var(--teal-soft);border:1px solid #0d9488">'
+  +'<b>Licença especial no Estado do RJ:</b> 3 meses a cada quinquênio ininterrupto de efetivo exercício estadual, '
+  +'com vencimento e vantagens do cargo efetivo (Decreto-Lei 220/1975, art. 19, VI). Gozo integral (90d) ou parcelado '
+  +'em 30d/60d; parcelando o mesmo quinquênio, intervalo de 1 ano entre períodos (Decreto 2.479/1979, art. 135). '
+  +'Sem prazo para exercer; concessão do órgão de pessoal; vedada a conversão em pecúnia (LC 194/2021). '
+  +'Na SEAP, durante a L.E. pode fazer RAS/Presente até 120h a cada 30 dias (Res. SEAP 1.013/2023).'
+  +'<div style="margin-top:7px;display:flex;gap:14px;flex-wrap:wrap">'
+  +'<a target="_blank" rel="noreferrer" href="https://alerjln1.alerj.rj.gov.br/decest.nsf/13a8832c3ad51674832569d0006c75a4/cb7fc6f032ee6e5683256eb40054bd0e?OpenDocument">DL 220/1975</a>'
+  +'<a target="_blank" rel="noreferrer" href="https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=52&url=L2NvbnRsZWkubnNmL2E5OWUzMTdhOWNmZWMzODMwMzI1Njg2MjAwNzFmNWQyLzdiOGViNmExZmY0MDc0ZDMwMzI1ODc2NzAwNjVmZWZlP09wZW5Eb2N1bWVudA==">LC 194/2021</a>'
+  +'</div></div>';
+function bindForm(m){
+  function syncLe(){var el=$("#le-info");if(el)el.innerHTML=formState.kind==="le"?LE_INFO:""}
+  syncLe();
+  document.querySelectorAll("[data-preset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=b.getAttribute("data-preset").split("|");
+      formState.kind=p[0];
+      $("#ev-title").value=p[1];
+      $("#ev-value").value=String(Number(p[2])/100);
+      $("#ev-hours").value=p[3];
+      $("#ev-time").value=p[4];
+      $("#ev-dur").value=p[5];
+      document.querySelectorAll("[data-preset]").forEach(function(x){x.classList.toggle("sel",x===b)});
+      syncLe();
+    });
+  });
+  $("#ev-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var title=$("#ev-title").value.trim().toUpperCase(),date=$("#ev-date").value;
+    var err=$("#ev-err");
+    if(!title){err.textContent="Informe o título/unidade do evento.";return}
+    if(!isIso(date)){err.textContent="Informe a data.";return}
+    var payload={date:date,startTime:$("#ev-time").value||"08:00",kind:formState.kind,title:title,
+      obs:$("#ev-obs").value.trim(),hours:Number($("#ev-hours").value)||0,
+      valueCents:centsOf($("#ev-value").value),
+      durationDays:Math.max(1,Number($("#ev-dur").value)||1)};
+    if(m.id){
+      var ev=S.events.find(function(x){return x.id===m.id});
+      if(ev)Object.assign(ev,payload);
+    }else{
+      var rep=$("#ev-repeat")?Number($("#ev-repeat").value)||null:null;
+      S.events.push(Object.assign({id:nid(),status:"ativo",repeatEvery:rep},payload));
+    }
+    save();ui.modal=null;notice(m.id?"Evento atualizado.":"Evento lançado.");
+  });
+}
+function setEventStatus(id,status){
+  var ev=S.events.find(function(x){return x.id===id});if(!ev)return;
+  ev.status=status;
+  if(status==="concluido"&&ev.valueCents>0&&!S.finances.some(function(f){return f.eventId===ev.id})){
+    S.finances.push({id:nid(),date:ev.date,descr:ev.title,obs:"Extra concluído",type:"receita",
+      valueCents:ev.valueCents,eventId:ev.id});
+  }
+  if(status!=="concluido")S.finances=S.finances.filter(function(f){return f.eventId!==ev.id});
+  save();
+}
+
+function proximosHtml(){
+  var nums=numbering();
+  var up=S.events.filter(function(e){return e.status==="ativo"&&e.date>=today()})
+    .sort(function(a,b){return(a.date+a.startTime).localeCompare(b.date+b.startTime)}).slice(0,15);
+  var nextP=null,t=S.settings.turma;
+  if(t&&t!=="ADM")for(var i=0;i<8;i++){var d=addDays(today(),i);if(turmaOf(d)===t){nextP=d;break}}
+  var h="";
+  if(nextP)h+='<p class="note warn" style="margin:0 0 10px"><b>🛡 Próximo plantão da sua turma: '+fmt(nextP)+'</b></p>';
+  if(!up.length)h+='<p class="small muted up">Nenhum evento futuro lançado.</p>';
+  h+='<div class="stack" style="gap:8px">';
+  up.forEach(function(e){
+    h+='<div class="ev" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="min-width:0">'
+      +'<h4>'+(nums[e.id]?pad(nums[e.id])+" ":"")+esc(e.title)+'</h4>'
+      +'<p class="tiny muted up" style="margin:2px 0 0">'+fmt(e.date)+' · '+esc(e.startTime)+' · '+KIND_LABEL[e.kind]+'</p></div>'
+      +(e.valueCents>0?'<b class="money pos">'+brl(e.valueCents)+'</b>':"")+'</div>';
+  });
+  return h+'</div>';
+}
+
+/* Folga (dispensa) compensatória — Res. SEAP 1.071/2025, art. 5º com a
+   redação da Res. SEPPEN 1.137/2026: de janeiro, os 3 primeiros meses com
+   8 plantões são o pedágio; cada mês seguinte com 8 plantões gera 1
+   dispensa, só depois de cumprir os 8 plantões daquele mês. */
+function folgasCalc(){
+  var t=S.settings.turma,since=S.settings.turmaSince,year=new Date().getFullYear(),td=today();
+  if(!t||t==="ADM")return null;
+  var qualifying=0,months=[];
+  for(var m=0;m<12;m++){
+    var dim=new Date(year,m+1,0).getDate(),days=[];
+    for(var d=1;d<=dim;d++){
+      var date=iso(new Date(year,m,d));
+      if(turmaOf(date)!==t)continue;
+      if(since&&date<since)continue;
+      var absent=S.events.some(function(e){return(e.kind==="ferias"||e.kind==="le")&&occursOn(e,date)});
+      if(!absent)days.push(date);
+    }
+    var role=null;
+    if(days.length>=8){qualifying++;role=qualifying<=3?"pedagio":"gera"}
+    months.push({m:m,count:days.length,role:role,
+      acquired:role==="gera"&&days[7]&&days[7]<=td});
+  }
+  var adquiridas=months.filter(function(x){return x.acquired}).length;
+  var previstas=months.filter(function(x){return x.role==="gera"}).length;
+  var usadas=S.events.filter(function(e){return e.kind==="dispensa"&&e.status!=="cancelado"&&e.date.indexOf(String(year))===0}).length;
+  var pedagio=months.filter(function(x){return x.role==="pedagio"}).length;
+  return{year:year,months:months,adquiridas:adquiridas,previstas:previstas,usadas:usadas,pedagio:pedagio};
+}
+function folgasHtml(){
+  var c=folgasCalc();
+  var h='<div class="stack">'
+    +'<div class="small" style="font-weight:600;line-height:1.6">'
+    +'<p style="margin:0"><b>A regra:</b> a carga legal é de 87 plantões/ano (9 meses de 7 e 3 meses de 8 — '
+    +'LC 206/2022, art. 16), mas a escala 24x72 dá 91/92. O excesso vira <b>plantão de dispensa compensatória</b> '
+    +'(Res. SEAP 1.071/2025).</p>'
+    +'<p>Pela redação atual do art. 5º (Res. SEPPEN 1.137/2026), contando de janeiro: os <b>3 primeiros meses com '
+    +'8 plantões</b> são o pedágio de aquisição; <b>cada mês seguinte com 8 plantões gera 1 dispensa</b>, gozável só '
+    +'<b>depois</b> de cumprir os 8 plantões do mês que gerou o direito — nada de antecipar.</p>'
+    +'<p>O gozo é de 1 plantão integral, a critério do gestor, lançado pelo chefe de turma no livro de ocorrência. '
+    +'Em férias, afastamento ou falta não faz jus. No dia da dispensa pode fazer RAS, com 8h de repouso e teto de 120h/mês.</p>'
+    +'<p style="display:flex;gap:14px;flex-wrap:wrap;margin:0">'
+    +'<a target="_blank" rel="noreferrer" href="https://www.rj.gov.br/policiapenalrj/sites/default/files/arquivos_paginas/Resolu%C3%A7%C3%A3o%201137.pdf">Res. 1.137/2026</a>'
+    +'<a target="_blank" rel="noreferrer" href="https://www.rj.gov.br/policiapenalrj/sites/default/files/arquivos_paginas/Resolu%C3%A7%C3%A3o%201071.pdf">Res. 1.071/2025</a></p></div>';
+  if(c){
+    h+='<p class="small muted up" style="margin:0">Sua conta em '+c.year+' · '+S.settings.turma
+      +(S.settings.turmaSince?" desde "+fmt(S.settings.turmaSince):"")
+      +(c.pedagio<3?" · pedágio "+c.pedagio+"/3 meses de 8":" · pedágio cumprido")+'</p>'
+      +'<div class="stats" style="grid-template-columns:repeat(3,1fr);padding:0">'
+      +stat("Adquiridas",c.adquiridas,false)+stat("Usadas no ano",c.usadas,false)
+      +stat("Saldo estimado",c.adquiridas-c.usadas,c.adquiridas-c.usadas<0)+'</div>'
+      +'<p class="small muted" style="font-weight:600;margin:0">Previstas no ano inteiro: '+c.previstas
+      +' dispensa'+(c.previstas===1?"":"s")+'. A conta desconta férias/L.E. lançadas na agenda; lance cada uso como '
+      +'evento “Dispensa” no dia do plantão. Confira com o agente de núcleo.</p>'
+      +'<div class="months">'
+      +c.months.map(function(x){
+        return '<div class="mbox'+(x.role==="pedagio"?" ped":x.acquired?" gen":"")+'">'
+          +'<span class="tiny muted up">'+MONTHS[x.m].slice(0,3)+'</span><b>'+x.count+' plantões</b>'
+          +'<span class="tiny muted up">'+(x.role==="pedagio"?"Pedágio":x.acquired?"Gerou 1 ✓":x.role==="gera"?"Vai gerar 1":"—")+'</span></div>';
+      }).join("")+'</div>';
+  }else{
+    h+='<p class="small" style="font-weight:600;margin:0">A dispensa compensatória é da escala 24x72. '
+      +'No perfil ADM/expediente ela não se aplica por essa regra.</p>';
+  }
+  h+='<div style="border-top:1px solid var(--line);padding-top:12px">'
+    +'<label class="lbl" for="folgas-saldo">Saldo no seu controle manual (selo do topo)</label>'
+    +'<div style="display:flex;gap:8px"><input class="inp" id="folgas-saldo" type="number" min="0" max="999" value="'+S.settings.folgasSaldo+'">'
+    +'<button class="btn teal" id="folgas-save">Salvar</button></div>'
+    +'<p class="tiny muted" style="font-weight:600;margin:6px 0 0">Ajuste se o seu controle (ou o do agente de núcleo) diferir do saldo estimado.</p></div></div>';
+  return h;
+}
+function bindFolgas(){
+  $("#folgas-save").addEventListener("click",function(){
+    S.settings.folgasSaldo=Math.max(0,Number($("#folgas-saldo").value)||0);
+    save();ui.modal=null;notice("Saldo de folgas salvo.");
+  });
+}
+
+/* ---------- configurações / independência ---------- */
+function configHtml(){
+  var s=S.settings;
+  var h='<div class="stack">'
+    +'<div><p class="lbl">Sua turma (24x72)</p><div style="display:flex;flex-wrap:wrap;gap:7px">'
+    +["T1","T2","T3","T4","ADM"].map(function(t){
+      return '<button class="btn '+(s.turma===t?"":"grey")+'" data-cfg-turma="'+t+'" style="'+(s.turma===t?"background:#ea580c":"")+'">'
+        +(t==="ADM"?"ADM":"Turma "+t.slice(1))+'</button>';
+    }).join("")+'</div></div>'
+    +'<div><label class="lbl" for="cfg-since">Data que começou nesta turma</label>'
+    +'<div style="display:flex;gap:8px"><input class="inp" id="cfg-since" type="date" value="'+esc(s.turmaSince||"")+'">'
+    +'<button class="btn" id="cfg-since-save" style="background:#ea580c">Salvar data</button></div>'
+    +'<p class="tiny muted" style="font-weight:600;margin:6px 0 0">Trocou de turma? Toque na nova turma acima e atualize esta data.</p></div>'
+    +'<div class="stack" style="gap:9px">'
+    +'<div><label class="lbl" for="cfg-ras">Valor RAS 12h (R$)</label><input class="inp" id="cfg-ras" type="number" step="0.01" min="0" value="'+(s.rasCents/100)+'"></div>'
+    +'<div><label class="lbl" for="cfg-p8">Valor Presente 8h (R$)</label><input class="inp" id="cfg-p8" type="number" step="0.01" min="0" value="'+(s.p8Cents/100)+'"></div>'
+    +'<div><label class="lbl" for="cfg-p12">Valor Presente 12h (R$)</label><input class="inp" id="cfg-p12" type="number" step="0.01" min="0" value="'+(s.p12Cents/100)+'"></div>'
+    +'<button class="btn block" id="cfg-values-save">Salvar valores</button></div>'
+    +'<div style="border-top:1px solid var(--line);padding-top:13px" class="stack">'
+    +'<div><p class="lbl" style="color:var(--indigo)">Usar fora daqui — sem conta, sem depender de ninguém</p>'
+    +'<p class="small muted" style="font-weight:600;margin:0;line-height:1.6">'
+    +(storageOk?"Os dados ficam salvos <b>neste aparelho/navegador</b>. ":"⚠ Este navegador não permitiu salvar; os dados valem só nesta sessão. ")
+    +'Baixe o arquivo do app e abra em qualquer celular ou computador: funciona sem internet. '
+    +'Para trocar de aparelho, exporte o backup aqui e importe lá.</p></div>'
+    +'<button class="btn block" data-act="download-app">⬇ Baixar o app (arquivo único .html)</button>'
+    +'<button class="btn block teal" data-act="download-ics">📅 Exportar p/ agenda do telefone (.ics, aviso 12h antes)</button>'
+    +'<div class="row2"><button class="btn ghost" data-act="backup-export">Exportar backup</button>'
+    +'<button class="btn ghost" data-act="backup-import">Importar backup</button></div>'
+    +'<p class="tiny muted" style="font-weight:600;margin:0;line-height:1.6">Alarme: arquivo sozinho não toca com o app fechado. '
+    +'Importe o .ics no Google Agenda/calendário do celular — cada extra entra com aviso 12h antes, o prazo de cancelamento.</p></div>'
+    +'<div style="border-top:1px solid var(--bad);padding-top:13px">';
+  if(ui.resetStep===0){
+    h+='<p class="lbl" style="color:var(--bad)">Zona de perigo</p>'
+      +'<button class="btn block rose" data-act="reset" data-step="1">🗑 Reset geral (apagar tudo)</button>';
+  }else if(ui.resetStep===1){
+    h+='<div class="note bad" role="alertdialog"><b>Confirmação 1 de 2 — reset geral.</b> '
+      +'Apaga todos os eventos, carteira, averbações, observações, PPP e configurações. O app volta à primeira tela.'
+      +'<div class="row2" style="margin-top:10px"><button class="btn grey" data-act="reset" data-step="0">Cancelar</button>'
+      +'<button class="btn rose" data-act="reset" data-step="2">Continuar</button></div></div>';
+  }else{
+    h+='<div class="note bad" role="alertdialog"><b>Confirmação 2 de 2 — tem certeza?</b> '
+      +'Depois de confirmar, não tem como desfazer. Se quiser guardar, exporte o backup antes.'
+      +'<div class="row2" style="margin-top:10px"><button class="btn grey" data-act="reset" data-step="0">Não, voltar</button>'
+      +'<button class="btn rose" data-act="reset" data-step="3">Sim, apagar tudo</button></div></div>';
+  }
+  return h+'</div></div>';
+}
+function bindConfig(){
+  document.querySelectorAll("[data-cfg-turma]").forEach(function(b){
+    b.addEventListener("click",function(){S.settings.turma=b.getAttribute("data-cfg-turma");save();render()});
+  });
+  $("#cfg-since-save").addEventListener("click",function(){
+    var v=$("#cfg-since").value;if(isIso(v)){S.settings.turmaSince=v;save();notice("Data da turma salva.")}
+  });
+  $("#cfg-values-save").addEventListener("click",function(){
+    S.settings.rasCents=centsOf($("#cfg-ras").value);
+    S.settings.p8Cents=centsOf($("#cfg-p8").value);
+    S.settings.p12Cents=centsOf($("#cfg-p12").value);
+    save();ui.modal=null;notice("Valores salvos.");
+  });
+}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function downloadApp(){
+  /* Serializa uma cópia limpa desta página: mesmo app, sem nenhum dado seu
+     embutido (o corpo é só o contêiner que o script preenche). */
+  var clone=document.documentElement.cloneNode(true);
+  var app=clone.querySelector("#app");if(app)app.innerHTML="";
+  download("ras-presente.html","<!doctype html>\n"+clone.outerHTML,"text/html;charset=utf-8");
+  notice("Arquivo baixado: abra ras-presente.html em qualquer aparelho.");
+}
+function icsEscape(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function downloadIcs(){
+  var nums=numbering(),lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RAS Presente Independente//PT-BR","CALSCALE:GREGORIAN"];
+  var stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  function vevent(uid,dtStart,dtEnd,summary,desc,alarmHours){
+    lines.push("BEGIN:VEVENT","UID:"+uid+"@ras-presente","DTSTAMP:"+stamp,
+      "DTSTART:"+dtStart,"DTEND:"+dtEnd,"SUMMARY:"+icsEscape(summary));
+    if(desc)lines.push("DESCRIPTION:"+icsEscape(desc));
+    if(alarmHours)lines.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(summary),
+      "TRIGGER:-PT"+alarmHours+"H","END:VALARM");
+    lines.push("END:VEVENT");
+  }
+  function dt(date,time){return date.replace(/-/g,"")+"T"+(time||"08:00").replace(":","")+"00"}
+  var horizon=addDays(today(),180);
+  S.events.filter(function(e){return e.status==="ativo"&&e.date>=today()&&e.date<=horizon})
+    .forEach(function(e){
+      var durH=e.hours>0?e.hours:24*(e.durationDays||1);
+      var end=new Date(e.date+"T"+(e.startTime||"08:00")+":00");
+      end.setHours(end.getHours()+durH);
+      var endStr=iso(end)+"T"+pad(end.getHours())+pad(end.getMinutes())+"00";
+      var title=(nums[e.id]?pad(nums[e.id])+" ":"")+e.title;
+      vevent("ev"+e.id,dt(e.date,e.startTime),endStr.replace(/-/g,""),title,
+        KIND_LABEL[e.kind]+(e.valueCents?" · "+brl(e.valueCents):"")+(e.obs?" · "+e.obs:""),
+        (e.kind==="ras"||e.kind==="presente")?12:2);
+    });
+  var t=S.settings.turma;
+  if(t&&t!=="ADM"){
+    for(var i=0;i<90;i++){
+      var d=addDays(today(),i);
+      if(turmaOf(d)===t&&!absentOn(d))
+        vevent("plantao-"+d,dt(d,"08:00"),dt(addDays(d,1),"08:00"),"PLANTÃO 24H ("+t+")","Escala 24x72",12);
+    }
+  }
+  lines.push("END:VCALENDAR");
+  download("ras-presente-agenda.ics",lines.join("\r\n"),"text/calendar;charset=utf-8");
+  notice("Agenda exportada: importe o .ics no calendário do telefone.");
+}
+
+/* ---------- carteira ---------- */
+function carteiraHtml(nums){
+  var rec=S.finances.filter(function(f){return f.type==="receita"}).reduce(function(s,f){return s+f.valueCents},0);
+  var des=S.finances.filter(function(f){return f.type==="despesa"}).reduce(function(s,f){return s+f.valueCents},0);
+  var sorted=S.finances.slice().sort(function(a,b){return(b.date+pad(b.id%100)).localeCompare(a.date+pad(a.id%100))||b.id-a.id});
+  var h='<section><div class="stats" style="grid-template-columns:repeat(3,1fr);padding:0">'
+    +stat("Ganhos totais",brl(rec),false)+stat("Gastos totais",brl(des),false)
+    +stat("Saldo livre",brl(rec-des),rec-des<0)+'</div>'
+    +'<div class="card" style="margin-top:14px"><p class="lbl" style="color:var(--text)">+ Lançamento avulso</p>'
+    +'<div class="stack" style="gap:9px">'
+    +'<input class="inp" id="fin-descr" placeholder="Descrição" aria-label="Descrição do lançamento">'
+    +'<div class="row2"><input class="inp" id="fin-value" type="number" step="0.01" min="0" placeholder="Valor R$" aria-label="Valor do lançamento">'
+    +'<input class="inp" id="fin-date" type="date" value="'+today()+'" aria-label="Data do lançamento"></div>'
+    +'<input class="inp" id="fin-obs" placeholder="Observação (opcional)" aria-label="Observação do lançamento">'
+    +'<p class="err" id="fin-err" role="alert"></p>'
+    +'<div class="row2"><button class="btn" style="background:#059669" data-act="fin-add" data-type="receita">Ganho (+)</button>'
+    +'<button class="btn rose" data-act="fin-add" data-type="despesa">Gasto (−)</button></div></div></div>'
+    +'<h3 class="sec">Extrato financeiro</h3>';
+  if(!sorted.length)h+='<p class="small muted up">Nenhum lançamento ainda. Conclua um extra na agenda para creditar aqui.</p>';
+  h+='<div class="stack" style="gap:8px">';
+  sorted.forEach(function(f){
+    h+='<div class="fin"><div class="grow"><h4>'+(f.eventId&&nums[f.eventId]?pad(nums[f.eventId])+" ":"")+esc(f.descr)+'</h4>'
+      +'<p class="tiny muted up" style="margin:2px 0 0">'+fmt(f.date)+(f.obs?" · "+esc(f.obs):"")+'</p></div>'
+      +'<b class="money '+(f.type==="receita"?"pos":"neg")+'">'+(f.type==="receita"?"+":"−")+" "+brl(f.valueCents)+'</b>'
+      +'<button class="x" data-act="fin-del" data-id="'+f.id+'" aria-label="Apagar lançamento '+esc(f.descr)+'">✕</button></div>';
+  });
+  return h+'</div></section>';
+}
+
+/* ---------- aposentar: regra exata, básico na tela, cálculo ao vivo ---------- */
+function birthday(dob,years){var d=parseIso(dob);d.setFullYear(d.getFullYear()+years);return iso(d)}
+function retirementCalc(dob,posse,gender,avTotal,avPol){
+  if(!isIso(dob)||!isIso(posse)||posse<=dob)return null;
+  var male=gender!=="F";
+  var reqTotal=(male?30:25)*365,reqPol=(male?25:15)*365,td=today();
+  var tempoDate=addDays(posse,Math.max(reqTotal-avTotal,reqPol-avPol));
+  function find(minAge){
+    var cands=[td,tempoDate];if(minAge!==null)cands.push(birthday(dob,minAge));
+    return cands.sort().slice(-1)[0];
+  }
+  var a=find(male?55:52),b=find(male?50:47);
+  var had90=avTotal+Math.max(0,diffDays(posse,"2022-01-01"))>=0.9*reqTotal;
+  var c=had90?find(null):null;
+  var entries=[["A",a],["B",b],["C",c]].filter(function(x){return x[1]})
+    .sort(function(x,y){return x[1].localeCompare(y[1])});
+  var serviceToday=Math.max(0,diffDays(posse,td));
+  return{a:a,b:b,c:c,had90:had90,tempoDate:tempoDate,reqTotal:reqTotal,reqPol:reqPol,
+    serviceToday:serviceToday,best:entries[0]?entries[0][1]:null,bestLabel:entries[0]?entries[0][0]:null,
+    compulsoria:birthday(dob,75),
+    faltam:function(d){return d?Math.max(0,diffDays(td,d)):null},
+    totalToday:avTotal+serviceToday,polToday:avPol+serviceToday};
+}
+/* Continuidade: mede cada intervalo entre vínculos consecutivos até a posse.
+   Desligou num dia e tomou posse no seguinte = 0 dias fora (emendou).
+   1–30 dias = intervalo curto controverso; acima de 30 = interrupção. */
+function gapDays(end,start){return diffDays(end,start)-1}
+function continuityChain(items,posse){
+  var sorted=items.slice().sort(function(a,b){return a.start.localeCompare(b.start)});
+  var breaks=[];
+  function classify(g){return g<=0?"sem":g<=30?"curto":"interrompido"}
+  for(var i=1;i<sorted.length;i++){
+    var g=gapDays(sorted[i-1].end,sorted[i].start),k=classify(g);
+    if(k!=="sem")breaks.push({fromLabel:sorted[i-1].label,fromEnd:sorted[i-1].end,
+      toLabel:sorted[i].label,toStart:sorted[i].start,gap:g,kind:k});
+  }
+  var last=sorted[sorted.length-1],ingresso=null;
+  if(last){
+    var g2=gapDays(last.end,posse),k2=classify(g2);
+    if(k2!=="sem")breaks.push({fromLabel:last.label,fromEnd:last.end,
+      toLabel:"posse na SEAP",toStart:posse,gap:g2,kind:k2});
+    if(k2==="interrompido")ingresso=posse;
+    else if(k2==="sem"){
+      ingresso=last.start;
+      for(var j=sorted.length-1;j>0;j--){
+        var gg=gapDays(sorted[j-1].end,sorted[j].start);
+        if(gg>30)break;
+        if(gg>0){ingresso=null;break}
+        ingresso=sorted[j-1].start;
+      }
+    }
+  }
+  var earliest=sorted.length?sorted[0].start:null;
+  return{sorted:sorted,breaks:breaks,ingresso:ingresso,earliest:earliest,
+    broken:!!(ingresso&&earliest&&ingresso>earliest),
+    overlap:sorted.filter(function(i){return i.end>=posse})};
+}
+
+function aposentarHtml(){
+  if(!draft)initDraft();
+  var d=draft;
+  return '<section class="stack">'
+  +'<div class="live" id="live-panel" aria-live="polite"></div>'
+  +'<div class="card"><p class="lbl" style="color:var(--text)">🛡 Dados aposentadoria</p>'
+  +'<div class="row2">'
+  +'<div><label class="lbl" for="ap-dob">Data de nascimento</label>'
+  +'<input class="inp" id="ap-dob" type="date" value="'+esc(d.dob)+'"><p class="tiny muted" id="ap-dob-hint" style="font-weight:600;margin:6px 0 0"></p></div>'
+  +'<div><label class="lbl" for="ap-posse">Posse na SEAP</label>'
+  +'<input class="inp" id="ap-posse" type="date" value="'+esc(d.posse)+'"><p class="tiny muted" id="ap-posse-hint" style="font-weight:600;margin:6px 0 0"></p></div></div>'
+  +'<p class="lbl" style="margin-top:13px">Gênero (trocar recalcula na hora)</p>'
+  +'<div class="seg"><button type="button" id="ap-m" aria-pressed="'+(d.gender==="M")+'">Masculino</button>'
+  +'<button type="button" id="ap-f" aria-pressed="'+(d.gender==="F")+'">Feminino</button></div>'
+  +'<button class="btn grey block" id="ap-save" style="margin-top:10px">Salvar datas</button></div>'
+  +'<div class="card"><p class="lbl" style="color:var(--text)">Inserção de tempo (CTC)</p>'
+  +'<p class="small muted" style="font-weight:600;line-height:1.6;margin:0 0 10px">Informe os dias já apurados na CTC '
+  +'<b>ou</b> o período exato (início e fim). A contagem inclui o primeiro e o último dia: começar em <b>01/03/1999</b> '
+  +'conta o dia 01/03 como dia 1 — março/1999 inteiro entra a partir do dia 1. Só mês/ano não fecha: começar em 31/03 '
+  +'seriam 30 dias a menos, e cada dia muda a data da aposentadoria em 1 dia. Não lance de novo um período já listado. '
+  +'<b style="color:var(--ok)">Cada dia digitado já entra na simulação do topo, antes de adicionar.</b> '
+  +'Preencher o período é o que permite verificar a <b>interrupção do vínculo</b> abaixo.</p>'
+  +'<div id="av-list"></div>'
+  +'<div class="stack" style="gap:9px">'
+  +'<input class="inp" id="av-desc" placeholder="Origem / descrição (ex.: FAB, Exército, PM, INSS)" aria-label="Origem da averbação" value="'+esc(d.avDesc)+'">'
+  +'<div class="row2"><input class="inp" id="av-days" type="number" min="0" placeholder="Dias" aria-label="Dias averbados" value="'+esc(d.avDays)+'">'
+  +'<select class="inp" id="av-pol" aria-label="Natureza do tempo">'
+  +'<option value="pol"'+(d.avPol?" selected":"")+'>Natureza policial</option>'
+  +'<option value="total"'+(!d.avPol?" selected":"")+'>Só tempo total</option></select></div>'
+  +'<p class="tiny muted up" style="margin:0">Ou calcule por período (datas exatas da CTC):</p>'
+  +'<div class="row2"><div><label class="lbl" for="av-start">Início (ex.: 01/03/1999)</label>'
+  +'<input class="inp" id="av-start" type="date" value="'+esc(d.avStart)+'"></div>'
+  +'<div><label class="lbl" for="av-end">Fim do período</label>'
+  +'<input class="inp" id="av-end" type="date" value="'+esc(d.avEnd)+'"></div></div>'
+  +'<div class="note info" id="av-preview" aria-live="polite" style="background:var(--panel2);border-color:var(--line)"></div>'
+  +'<p class="err" id="av-err" role="alert"></p>'
+  +'<button class="btn block" id="av-add">Converter e adicionar</button></div></div>'
+  +'<div class="card" id="continuity"></div>'
+  +'<div id="scenarios" class="stack" style="gap:9px"></div>'
+  +'<div class="card" style="border:2px dashed var(--warn)" id="ppp-card"></div>'
+  +'<p class="tiny muted" style="font-weight:600;line-height:1.65;margin:0">'
+  +'<b>Regra básica:</b> policial penal que ingressou na carreira até 31/12/2021 pode se aposentar pela transição da '
+  +'EC 90/2021, art. 5º (cenário B), com integralidade e paridade na opção formal; quem ingressou depois segue a '
+  +'LC 195/2021 (55 anos, cenário A). Tempo militar das Forças Armadas conta como natureza policial. '
+  +'<b>Abono de permanência:</b> só a partir da data em que completar todos os requisitos e optar por continuar '
+  +'trabalhando (LC 195/2021, art. 19) — é a mesma data da melhor previsão acima. Estimativa: confirme no RH/Rioprevidência.</p>'
+  +'</section>';
+}
+
+function bindAposentar(){
+  function on(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn)}
+  on("#ap-dob","input",function(e){draft.dob=e.target.value;updateAposentar()});
+  on("#ap-posse","input",function(e){draft.posse=e.target.value;updateAposentar()});
+  on("#ap-m","click",function(){draft.gender="M";$("#ap-m").setAttribute("aria-pressed","true");$("#ap-f").setAttribute("aria-pressed","false");updateAposentar()});
+  on("#ap-f","click",function(){draft.gender="F";$("#ap-f").setAttribute("aria-pressed","true");$("#ap-m").setAttribute("aria-pressed","false");updateAposentar()});
+  on("#ap-save","click",function(){
+    S.settings.dob=draft.dob||null;S.settings.posse=draft.posse||null;S.settings.gender=draft.gender;
+    save();notice("Dados de aposentadoria salvos.");
+  });
+  on("#av-desc","input",function(e){draft.avDesc=e.target.value;updateAposentar()});
+  on("#av-days","input",function(e){draft.avDays=e.target.value;updateAposentar()});
+  on("#av-pol","change",function(e){draft.avPol=e.target.value==="pol";updateAposentar()});
+  on("#av-start","input",function(e){draft.avStart=e.target.value;updateAposentar()});
+  on("#av-end","input",function(e){draft.avEnd=e.target.value;updateAposentar()});
+  on("#av-add","click",function(){
+    var c=ctcDraft(),err=$("#av-err");
+    if(!draft.avDesc.trim()){err.textContent="Informe a origem do tempo averbado.";return}
+    if(c.manual===0&&draft.avStart&&draft.avEnd&&c.period<=0){err.textContent="A data final está antes da inicial.";return}
+    if(c.manual===0&&((draft.avStart&&!draft.avEnd)||(!draft.avStart&&draft.avEnd))){
+      err.textContent="Complete o início e o fim do período, com o dia exato.";return}
+    if(!(c.effective>0)){err.textContent="Informe os dias ou um período válido.";return}
+    S.averbacoes.push({id:nid(),descr:draft.avDesc.trim(),days:c.effective,policial:draft.avPol,
+      start:draft.avStart&&draft.avEnd?draft.avStart:null,
+      end:draft.avStart&&draft.avEnd?draft.avEnd:null});
+    draft.avDesc="";draft.avDays="";draft.avStart="";draft.avEnd="";
+    save();render();notice("Tempo averbado adicionado.");
+  });
+}
+function ctcDraft(){
+  var period=(draft.avStart&&draft.avEnd)?diffDays(draft.avStart,draft.avEnd)+1:0;
+  var manual=Number(draft.avDays)>0?Math.trunc(Number(draft.avDays)):0;
+  return{period:period,manual:manual,effective:manual>0?manual:Math.max(0,period)};
+}
+function scenarioHtml(title,date,faltam,desc){
+  return '<div class="card scen"><div style="min-width:0"><h4>'+title+'</h4>'
+    +'<p class="tiny muted" style="font-weight:600;margin:3px 0 0;line-height:1.5">'+desc+'</p></div>'
+    +'<div class="when"><b>'+(date?fmt(date):"—")+'</b><p class="tiny muted up" style="margin:2px 0 0">'
+    +(date?(faltam===null||faltam===undefined?"":faltam<=0?"Atingido":"Faltam "+num(faltam)+" dias"):"Não elegível")
+    +'</p></div></div>';
+}
+function updateAposentar(){
+  if(ui.tab!=="aposentar"||!draft)return;
+  var d=draft,c=ctcDraft();
+  var savedTotal=S.averbacoes.reduce(function(s,x){return s+x.days},0);
+  var savedPol=S.averbacoes.filter(function(x){return x.policial}).reduce(function(s,x){return s+x.days},0);
+  var calc=retirementCalc(d.dob,d.posse,d.gender,savedTotal+c.effective,savedPol+(d.avPol?c.effective:0));
+  var calcSaved=retirementCalc(d.dob,d.posse,d.gender,savedTotal,savedPol);
+  var delta=(calc&&calc.best&&calcSaved&&calcSaved.best)?diffDays(calc.best,calcSaved.best):0;
+  var unsaved=d.dob!==(S.settings.dob||"")||d.posse!==(S.settings.posse||"")||d.gender!==S.settings.gender;
+  var invalid=isIso(d.dob)&&isIso(d.posse)&&d.posse<=d.dob;
+  var missing=[];if(!isIso(d.dob))missing.push("data de nascimento");if(!isIso(d.posse))missing.push("posse na SEAP");
+
+  var items=S.averbacoes.filter(function(a){return a.start&&a.end})
+    .map(function(a){return{label:a.descr,start:a.start,end:a.end}});
+  if(d.avStart&&d.avEnd&&c.period>0)
+    items.push({label:d.avDesc.trim()||"CTC em digitação",start:d.avStart,end:d.avEnd});
+  var unknown=S.averbacoes.filter(function(a){return!a.start||!a.end}).length
+    +((c.effective>0&&!(d.avStart&&d.avEnd&&c.period>0))?1:0);
+  var chain=(isIso(d.posse)&&items.length)?continuityChain(items,d.posse):null;
+  var interrupted=!!(chain&&chain.broken);
+
+  /* painel ao vivo */
+  var h='<p class="tiny up" style="margin:0;color:var(--indigo);letter-spacing:.14em">Simulação ao vivo — cenário mais favorável, sem PPP</p>';
+  if(calc&&calc.best){
+    h+='<div class="big">'+fmt(calc.best)+'</div>'
+      +'<p class="small up" style="margin:0">'+(calc.faltam(calc.best)===0?"Requisitos atingidos":
+        "Faltam "+num(calc.faltam(calc.best))+" dias · cenário "+calc.bestLabel)+'</p>'
+      +'<div style="text-align:left;margin-top:14px;display:flex;flex-direction:column;gap:10px">'
+      +barHtml("Contribuição total",calc.totalToday,calc.reqTotal)
+      +barHtml("Natureza policial",calc.polToday,calc.reqPol)+'</div>';
+    if(c.effective>0){
+      h+='<p class="note ok" style="margin-top:12px">+'+num(c.effective)+' dias do CTC em digitação já entram na conta'
+        +(delta>0&&calcSaved.best?": a melhor data cai de "+fmt(calcSaved.best)+" para "+fmt(calc.best)+" (−"+num(delta)+" dias)"
+          :": a melhor data não muda, porque o limite agora é outro requisito (idade mínima ou tempo policial)")+'</p>';
+    }
+    h+='<p class="tiny muted up" style="margin:11px 0 0">🕐 Abono de permanência elegível a partir da mesma data</p>';
+  }else{
+    h+='<p class="small" style="font-weight:600;line-height:1.6;margin:10px 0 0">'
+      +(invalid?"A posse está antes do nascimento — confira as datas e a previsão aparece aqui na hora."
+        :"Falta preencher: <b>"+missing.join(" e ")+"</b>. Assim que digitar, a data prevista, os dias que faltam "
+          +"e as barras de tempo aparecem aqui — cada dado mexe na conta.")+'</p>';
+  }
+  h+='<div class="pills">'
+    +pill(isIso(d.dob),"Nascimento")+pill(isIso(d.posse),"Posse")
+    +pill(true,d.gender==="F"?"Feminino":"Masculino")
+    +pill(savedTotal>0,"Averbações "+num(savedTotal)+"d")
+    +pill(c.effective>0,c.effective>0?"CTC digitando +"+num(c.effective)+"d":"CTC")
+    +(interrupted?'<span class="pill alert">⚠ Interrupção detectada</span>'
+      :pill(!!(chain&&isIso(d.posse)),"Continuidade"))
+    +'</div>';
+  if(unsaved)h+='<p class="tiny up" style="margin:10px 0 0;color:var(--warn)">Simulando com dados ainda não salvos — toque em “Salvar datas” para guardar</p>';
+  $("#live-panel").innerHTML=h;
+  var saveBtn=$("#ap-save");
+  if(saveBtn)saveBtn.textContent=unsaved?"Salvar datas (simulação já está valendo acima)":"Salvar datas";
+
+  /* dicas sob os campos */
+  var ageToday=null;
+  if(isIso(d.dob)){var t=new Date();ageToday=t.getFullYear()-parseIso(d.dob).getFullYear();
+    if(today().slice(5)<d.dob.slice(5))ageToday--;}
+  $("#ap-dob-hint").innerHTML=ageToday!==null
+    ?"Idade hoje: <b>"+ageToday+" anos</b> · "+(d.gender==="F"?47:50)+" anos em <b>"
+      +fmt(birthday(d.dob,d.gender==="F"?47:50))+"</b> (idade mínima do cenário B)"
+    :"Define a idade mínima de cada cenário.";
+  $("#ap-posse-hint").innerHTML=calc
+    ?"Tempo na SEAP até hoje: <b>"+num(calc.serviceToday)+" dias</b> ("+approx(calc.serviceToday)
+      +") · o tempo fecha em <b>"+fmt(calc.tempoDate)+"</b>"
+    :"Conta o tempo de contribuição desde a posse.";
+
+  /* lista de averbações */
+  $("#av-list").innerHTML=S.averbacoes.map(function(a){
+    return '<div class="ev" style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px">'
+      +'<div style="min-width:0"><h4 style="text-transform:none">'+esc(a.descr)+'</h4>'
+      +'<p class="tiny muted up" style="margin:2px 0 0">'+num(a.days)+' dias ('+approx(a.days)+') · '
+      +(a.policial?"natureza policial":"tempo total")+'</p>'
+      +(a.start&&a.end
+        ?'<p class="tiny muted" style="font-weight:600;margin:2px 0 0">Período '+fmt(a.start)+' a '+fmt(a.end)+' — veredito no painel de continuidade abaixo.</p>'
+        :'<p class="tiny" style="font-weight:700;margin:2px 0 0;color:var(--warn)">Sem período informado: não dá para verificar interrupção. Apague e relance com início e fim da CTC.</p>')
+      +'</div><button class="x" data-act="av-del" data-id="'+a.id+'" aria-label="Remover averbação '+esc(a.descr)+'">🗑</button></div>';
+  }).join("");
+
+  /* prévia do CTC em digitação */
+  var pv="";
+  if(d.avStart&&d.avEnd&&c.period>0&&c.manual===0)
+    pv=fmt(d.avStart)+" a "+fmt(d.avEnd)+" = <b>"+num(c.period)+" dias</b> ("+approx(c.period)
+      +"), contando o primeiro e o último dia. É esse número que entra na conta.";
+  else if(d.avStart&&d.avEnd&&c.period<=0)
+    pv='<span style="color:var(--bad)"><b>A data final está antes da inicial.</b> Confira as datas da CTC.</span>';
+  else if(c.manual>0&&c.period>0&&c.manual!==c.period)
+    pv="Você preencheu <b>Dias ("+num(c.manual)+")</b> e também o período ("+fmt(d.avStart)+" a "+fmt(d.avEnd)
+      +" = "+num(c.period)+" dias). Vale o campo <b>Dias</b> — apague um dos dois para não confundir.";
+  else if(c.manual>0&&c.period>0)
+    pv="Dias e período batem: entrarão <b>"+num(c.manual)+" dias</b> ("+approx(c.manual)+").";
+  else if(c.manual>0)
+    pv="Entrarão <b>"+num(c.manual)+" dias</b> ("+approx(c.manual)+"), como apurado na CTC."
+      +((d.avStart||d.avEnd)?" A data do período incompleto será ignorada.":"");
+  else if((d.avStart&&!d.avEnd)||(!d.avStart&&d.avEnd))
+    pv="Falta "+(d.avStart?"a data final":"a data inicial")+" do período para fechar a contagem. "
+      +"Só o mês/ano (ex.: março/1999) não basta: informe o dia exato do início e do fim.";
+  else
+    pv="Digite os dias ou o período e veja aqui — e no painel do topo — quantos dias entram e quanto a data antecipa.";
+  if(c.effective>0&&calc&&calc.best){
+    pv+='<span style="display:block;margin-top:6px;color:var(--ok);font-weight:900;text-transform:uppercase;font-size:11px">'
+      +(delta>0&&calcSaved.best
+        ?"Simulando agora: +"+num(c.effective)+" dias antecipam a melhor data de "+fmt(calcSaved.best)
+          +" para "+fmt(calc.best)+" (−"+num(delta)+" dias), ainda sem adicionar."
+        :"Simulando agora: +"+num(c.effective)+" dias entram no tempo, mas a melhor data segue "
+          +fmt(calc.best)+" — o limite é outro requisito.")+'</span>';
+  }else if(c.effective>0&&!calc){
+    pv+='<span style="display:block;margin-top:6px;color:var(--ok);font-weight:900;text-transform:uppercase;font-size:11px">'
+      +"Esses "+num(c.effective)+" dias já estão reservados na simulação: preencha nascimento e posse acima para ver a data cair.</span>";
+  }
+  $("#av-preview").innerHTML=pv;
+  $("#av-add").textContent=c.effective>0
+    ?"Adicionar "+num(c.effective)+" dias (já simulando acima)":"Converter e adicionar";
+
+  renderContinuity(chain,unknown);
+  renderScenarios(calc,chain);
+  renderPpp(savedTotal+c.effective,c.effective);
+}
+function barHtml(label,have,req){
+  var pct=Math.min(100,Math.max(0,have/req*100));
+  return '<div><div class="barlbl"><span>'+label+'</span><span>'+num(Math.min(have,req))+" / "+num(req)
+    +" dias · "+Math.floor(pct)+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+}
+function pill(on,label){return '<span class="pill'+(on?" on":"")+'">'+(on?"✓":"○")+" "+esc(label)+'</span>'}
+
+function renderContinuity(chain,unknown){
+  var d=draft;
+  var h='<p class="lbl" style="color:var(--text)">🛡 Continuidade do vínculo</p>'
+    +'<div class="duo">'
+    +'<div class="note ok"><b style="text-transform:uppercase">✓ Sem interrupção</b>'
+    +'<p style="margin:5px 0 0">Desligou de um vínculo e tomou posse no outro logo em seguida.</p>'
+    +'<p style="margin:5px 0 0"><b>Regra:</b> tempo antigo averba e a data de ingresso antiga é preservada.</p></div>'
+    +'<div class="note warn"><b style="text-transform:uppercase">⚠ Com interrupção</b>'
+    +'<p style="margin:5px 0 0">Ex.: Exército 2000–2008, anos fora, retorno em 2021.</p>'
+    +'<p style="margin:5px 0 0"><b>Regra:</b> tempo antigo averba (contribuição e natureza policial), mas o ingresso vale pelo retorno — não por 2000.</p></div></div>'
+    +'<button class="btn grey block" data-act="example" aria-expanded="'+ui.showExample+'" style="margin-top:10px">'
+    +(ui.showExample?"Fechar exemplo":"Ver exemplo: Exército 2000–2008 → retorno em 2021")+'</button>';
+  if(ui.showExample){
+    h+='<div class="note warn" style="margin-top:9px"><b style="text-transform:uppercase">Exemplo (só leitura, não altera seus campos)</b>'
+      +'<p style="margin:5px 0 0">Exército de 01/01/2000 a 31/12/2008, posse na SEAP em 01/01/2021: '
+      +'<b>4.383 dias fora</b> do serviço público. O tempo de 2000–2008 averba, mas o ingresso vale por '
+      +'<b>01/01/2021</b>. Como a posse na carreira é até 31/12/2021, pode caber a transição do policial penal '
+      +'(EC 90/2021, art. 5º), com os requisitos e a opção exigida.</p></div>';
+  }
+  h+='<div aria-live="polite" style="margin-top:11px;display:flex;flex-direction:column;gap:8px">';
+  if(!isIso(d.posse)){
+    h+='<p class="note info" style="background:var(--panel2);border-color:var(--line);margin:0">Informe a posse e o período da CTC: o veredito aparece aqui na hora.</p>';
+  }else if(!chain){
+    h+='<p class="note info" style="background:var(--panel2);border-color:var(--line);margin:0">Informe o período da CTC (início e fim) para verificar. Só o total de dias não mostra o buraco.</p>';
+  }else if(chain.breaks.length||chain.overlap.length){
+    var hasInt=chain.breaks.some(function(b){return b.kind==="interrompido"});
+    h+='<div class="note warn"><b style="text-transform:uppercase">'
+      +(hasInt?"⚠ Interrupção detectada":"⚠ Confira os atos")+'</b>';
+    chain.breaks.forEach(function(b){
+      h+='<p style="margin:6px 0 0">Entre <b>'+esc(b.fromLabel)+'</b> (fim '+fmt(b.fromEnd)+') e <b>'
+        +esc(b.toLabel)+'</b> ('+fmt(b.toStart)+'): <b>'+num(b.gap)+(b.gap===1?" dia":" dias")+' fora</b>'
+        +(b.kind==="curto"?" — intervalo curto, controverso; confirme no RH/Rioprevidência.":".")+'</p>';
+    });
+    chain.overlap.forEach(function(i){
+      h+='<p style="margin:6px 0 0"><b>'+esc(i.label)+'</b> vai até '+fmt(i.end)+', depois da posse ('
+        +fmt(d.posse)+'): confira para não contar em dobro.</p>';
+    });
+    if(chain.ingresso){
+      h+='<p style="margin:6px 0 0">O tempo antigo averba; o ingresso vale por <b>'+fmt(chain.ingresso)+'</b>. '
+        +(d.posse<="2021-12-31"
+          ?"Posse na carreira até 31/12/2021: pode caber a transição da EC 90/2021, art. 5º."
+          :"Posse depois de 31/12/2021: sem transição da EC 90/2021; vale a LC 195/2021 (55 anos).")+'</p>';
+    }
+    h+='</div>';
+  }else{
+    h+='<p class="note ok" style="margin:0">✓ <b>Sem interrupção:</b> os vínculos emendam até a posse de '
+      +fmt(d.posse)+'; ingresso preservado desde '+fmt(chain.earliest||d.posse)+'.</p>';
+  }
+  if(unknown>0&&chain){
+    h+='<p class="tiny" style="margin:0;color:var(--warn);font-weight:700">'+unknown
+      +(unknown===1?" tempo sem período ficou":" tempos sem período ficaram")+' fora da verificação.</p>';
+  }
+  h+='<p class="tiny muted" style="margin:0;font-weight:600">Alerta de simulação; quem confirma é o RH/Rioprevidência. '
+    +'<a target="_blank" rel="noreferrer" href="https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=51&url=L2NvbnRsZWkubnNmL2MxZWI3ZDE0YjY2Y2Q0MjUwMzI1NjUwMDAwNDlmNTQxL2Y4OGUxZjRjZmRjMzJhMWEwMzI1ODc2NTAwODAzOTA0P09wZW5Eb2N1bWVudA==">EC 90/2021</a> · '
+    +'<a target="_blank" rel="noreferrer" href="https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=52&url=L2NvbnRsZWkubnNmL2E5OWUzMTdhOWNmZWMzODMwMzI1Njg2MjAwNzFmNWQyLzgyODQ4NzIxMThjYjhhNjkwMzI1ODc3YTAwNjA1ODdlP09wZW5Eb2N1bWVudA==">LC 195/2021</a></p>'
+    +'</div>';
+  $("#continuity").innerHTML=h;
+}
+function renderScenarios(calc,chain){
+  var d=draft,el=$("#scenarios");
+  if(!calc){
+    el.innerHTML='<p class="small muted up">Preencha nascimento e posse para ver os cenários — eles aparecem na hora, sem salvar.</p>';
+    return;
+  }
+  var h="",posseAfter=isIso(d.posse)&&d.posse>"2021-12-31",interrupted=!!(chain&&chain.broken);
+  if(interrupted||posseAfter){
+    h+='<div class="note warn" role="note"><b style="text-transform:uppercase">⚠ Leia as datas abaixo com o aviso de continuidade</b>'
+      +'<p style="margin:5px 0 0">'
+      +(interrupted?"Ingresso vale por "+fmt(chain.ingresso||d.posse)+", não pelo vínculo mais antigo. ":"")
+      +(posseAfter
+        ?"Posse depois de 31/12/2021: sem transição da EC 90/2021, vale a LC 195/2021 (55 anos); cenários B/C podem não se aplicar."
+        :"Posse na carreira até 31/12/2021: pode caber a transição da EC 90/2021, art. 5º. Confirme no RH/Rioprevidência.")
+      +'</p></div>';
+  }
+  h+=scenarioHtml("Cenário A — Regra geral",calc.a,calc.faltam(calc.a),
+      d.gender==="F"?"52 anos · 25 de contribuição · 15 policial":"55 anos · 30 de contribuição · 25 policial")
+    +scenarioHtml("Cenário B — EC nº 90/2021 (RJ)",calc.b,calc.faltam(calc.b),
+      d.gender==="F"?"47 anos · 25 de contribuição · 15 policial"
+        :"50 anos · 30 de contribuição · 25 policial · integralidade/paridade na opção")
+    +scenarioHtml("Cenário C — EC nº 91/2022",calc.c,calc.faltam(calc.c),
+      calc.had90?"Sem idade mínima — 90% do tempo total já cumpridos em 01/01/2022"
+        :"Sem idade mínima, mas exige 90% do tempo total cumpridos em 01/01/2022 (não atingido nos dados atuais)")
+    +scenarioHtml("Aposentadoria compulsória",calc.compulsoria,calc.faltam(calc.compulsoria),
+      "Limite legal de 75 anos de idade")
+    +'<p class="tiny muted" style="font-weight:600;line-height:1.6;margin:0">Estimativa pelos dados na tela '
+    +'(nascimento, posse, averbações e CTC em digitação), sem conversão de tempo insalubre. '
+    +'É esta a conta que vale hoje; o PPP abaixo é só probabilidade. Confira sempre na Rioprevidência antes de decidir.</p>';
+  el.innerHTML=h;
+}
+
+/* PPP: início preenchido automaticamente com o ingresso na SEAP (posse),
+   resultado e avisos de probabilidade exibidos de imediato. */
+function renderPpp(avTotal,draftDays){
+  var d=draft,effStart=d.pppStart||d.posse;
+  var factor=parseFloat(String(d.pppFactor).replace(",","."));
+  var sim=null;
+  if(isIso(effStart)&&isIso(d.pppEnd)&&d.pppEnd>=effStart&&factor>=1&&factor<=2){
+    var specialDays=diffDays(effStart,d.pppEnd)+1;
+    var converted=Math.round(specialDays*factor);
+    var ganho=converted-specialDays;
+    sim={specialDays:specialDays,converted:converted,ganho:ganho,
+      tempoSem:null,tempoCom:null,idadeMin:null,finalSem:null,finalCom:null};
+    if(isIso(d.posse)&&isIso(d.dob)&&d.posse>d.dob){
+      var reqTotal=(d.gender==="F"?25:30)*365;
+      sim.tempoSem=addDays(d.posse,reqTotal-avTotal);
+      sim.tempoCom=addDays(d.posse,reqTotal-avTotal-ganho);
+      sim.idadeMin=birthday(d.dob,d.gender==="F"?47:50);
+      sim.finalSem=sim.tempoSem>sim.idadeMin?sim.tempoSem:sim.idadeMin;
+      sim.finalCom=sim.tempoCom>sim.idadeMin?sim.tempoCom:sim.idadeMin;
+    }
+  }
+  var h='<p class="lbl" style="color:var(--warn)">📄 PPP — apenas probabilidade</p>'
+    +'<div class="note warn" role="note"><b style="text-transform:uppercase">⚠ Isto é só uma simulação do que pode '
+    +'acontecer se o processo for pra frente — não é direito garantido e não entra na conta principal acima.</b>'
+    +'<p style="margin:5px 0 0">O ganho só vale se o PPP/LTCAT comprovar a exposição insalubre até 13/11/2019 e a '
+    +'conversão for aceita — administrativamente ela pode ser negada, restando a via judicial. '
+    +'Se não for pra frente, vale a data <b>sem PPP</b> dos cenários acima.</p></div>'
+    +'<p class="small muted" style="font-weight:600;line-height:1.6">O início já vem preenchido automaticamente com a '
+    +'sua data de ingresso na SEAP e o resultado aparece abaixo, com os avisos. Confira o fim do período e o fator '
+    +'(ex.: 1,4); cada data ou número digitado recalcula o ganho na hora.</p>'
+    +'<div class="row2">'
+    +'<div><label class="lbl" for="ppp-start">Início (ingresso na SEAP)</label>'
+    +'<input class="inp" id="ppp-start" type="date" value="'+esc(d.pppStart||d.posse)+'"></div>'
+    +'<div><label class="lbl" for="ppp-end">Fim</label>'
+    +'<input class="inp" id="ppp-end" type="date" value="'+esc(d.pppEnd)+'"></div></div>'
+    +'<div style="margin-top:9px;max-width:180px"><label class="lbl" for="ppp-factor">Fator de conversão</label>'
+    +'<input class="inp" id="ppp-factor" inputmode="decimal" value="'+esc(d.pppFactor)+'" placeholder="1,4"></div>';
+  if(!d.pppStart&&isIso(d.posse))
+    h+='<p class="tiny" style="font-weight:700;color:var(--warn)">✓ Início preenchido automaticamente com o seu ingresso '
+      +'na SEAP ('+fmt(d.posse)+'). Altere só se a exposição insalubre começou depois da posse.</p>';
+  if(!d.pppStart&&!isIso(d.posse))
+    h+='<p class="tiny muted" style="font-weight:600">Informe a posse na SEAP acima: o início do PPP se preenche sozinho com essa data e o resultado aparece.</p>';
+  if(d.pppStart&&isIso(d.posse)&&d.pppStart!==d.posse)
+    h+='<p class="tiny muted" style="font-weight:600">Início alterado manualmente (diferente do ingresso na SEAP, '
+      +fmt(d.posse)+'). <button class="btn" data-act="ppp-auto" style="background:#d97706;padding:6px 10px;min-height:34px">Voltar p/ ingresso na SEAP</button></p>';
+  if(sim){
+    h+='<div aria-live="polite" style="display:flex;flex-direction:column;gap:9px;margin-top:12px">'
+      +'<p class="note warn" style="margin:0;text-align:center;text-transform:uppercase;font-size:10.5px">'
+      +'⚠ Resultado possível, não garantido — só vale se o processo do PPP for pra frente e a conversão for aceita</p>'
+      +'<div class="stats" style="grid-template-columns:repeat(3,1fr);padding:0">'
+      +stat("Tempo especial",num(sim.specialDays)+"d",false)
+      +stat("Convertido",num(sim.converted)+"d",false)
+      +stat("Ganho possível","+"+num(sim.ganho)+"d",false)+'</div>'
+      +'<p class="small up" style="margin:0;text-align:center;color:var(--warn)">Se aceito, ganho de '+num(sim.ganho)
+      +' dias (~'+Math.floor(sim.ganho/365)+"a "+Math.round((sim.ganho%365)/30)+'m) de contribuição</p>';
+    if(draftDays>0)
+      h+='<p class="tiny up" style="margin:0;text-align:center;color:var(--ok)">Conta incluindo os +'+num(draftDays)+' dias do CTC em digitação acima</p>';
+    if(sim.tempoSem){
+      h+=scenarioHtml("Tempo total sem PPP (conta que vale hoje)",sim.tempoSem,null,
+          "Data em que o tempo de contribuição fecha, sem conversão")
+        +scenarioHtml("Tempo total se o PPP for pra frente",sim.tempoCom,null,
+          "Probabilidade: mesma conta, somando o ganho possível da conversão")
+        +scenarioHtml("Idade mínima cenário B ("+(d.gender==="F"?47:50)+" anos)",sim.idadeMin,null,
+          "EC nº 90/2021 (RJ) — a data final é a maior entre idade e tempo")
+        +'<div class="note warn" style="text-align:center;border-style:dashed">'
+        +'<p class="tiny up" style="margin:0;color:var(--warn);letter-spacing:.12em">Data possível se o PPP for pra frente (probabilidade)</p>'
+        +'<div style="font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;margin:3px 0">'+fmt(sim.finalCom)+'</div>'
+        +'<p class="small up" style="margin:0">'
+        +(sim.finalCom<sim.finalSem
+          ?"Anteciparia de "+fmt(sim.finalSem)+" para "+fmt(sim.finalCom)+" (−"+num(diffDays(sim.finalCom,sim.finalSem))+" dias) — só se a conversão for aceita"
+          :sim.tempoCom<=sim.idadeMin
+            ?"O tempo fecharia antes: o limite passaria a ser a idade mínima — só se a conversão for aceita"
+            :"Sem antecipação neste cenário, mesmo com a conversão")+'</p>'
+        +(sim.finalCom>today()?'<p class="tiny muted up" style="margin:5px 0 0">Faltam '+num(diffDays(today(),sim.finalCom))+' dias a partir de hoje</p>':"")
+        +'</div>';
+    }
+    h+='</div>';
+  }else{
+    h+='<p class="small muted" style="font-weight:600">Preencha início, fim e fator (1,0 a 2,0) para ver o ganho possível.</p>';
+  }
+  h+='<p class="err" id="ppp-err" role="alert"></p>'
+    +'<button class="btn block" id="ppp-save" style="background:#d97706;margin-top:4px">Salvar cálculo do PPP</button>';
+  var card=$("#ppp-card");
+  var activeId=document.activeElement&&document.activeElement.id;
+  var selStart=activeId==="ppp-factor"?document.activeElement.selectionStart:null;
+  card.innerHTML=h;
+  /* re-liga os campos do PPP sem perder o foco de quem está digitando */
+  function bind(id,fn){var el=$(id);if(el)el.addEventListener("input",fn)}
+  bind("#ppp-start",function(e){draft.pppStart=e.target.value;updateAposentar()});
+  bind("#ppp-end",function(e){draft.pppEnd=e.target.value;updateAposentar()});
+  bind("#ppp-factor",function(e){draft.pppFactor=e.target.value;updateAposentar()});
+  var sv=$("#ppp-save");
+  if(sv)sv.addEventListener("click",function(){
+    var f=parseFloat(String(draft.pppFactor).replace(",","."));
+    var err=$("#ppp-err");
+    if(!(f>=1&&f<=2)){err.textContent="Fator de conversão deve ficar entre 1,0 e 2,0 (ex.: 1,4).";return}
+    var start=draft.pppStart||draft.posse;
+    if(start&&draft.pppEnd&&draft.pppEnd<start){err.textContent="Fim do período especial antes do início.";return}
+    S.ppp={specialStart:draft.pppStart&&draft.pppStart!==draft.posse?draft.pppStart:null,
+      specialEnd:draft.pppEnd||null,factor:f};
+    save();notice("Cálculo do PPP salvo.");
+  });
+  if(activeId&&activeId.indexOf("ppp-")===0){
+    var again=document.getElementById(activeId);
+    if(again){again.focus();if(selStart!==null&&again.setSelectionRange){try{again.setSelectionRange(selStart,selStart)}catch(e){}}}
+  }
+}
+
+/* ---------- ações globais ---------- */
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el)return;
+  var act=el.getAttribute("data-act");
+  if(act==="overlay"&&e.target!==el)return;
+  if(act==="tab"){ui.tab=el.getAttribute("data-tab");ui.notice="";render()}
+  else if(act==="dismiss"){ui.notice="";render()}
+  else if(act==="month"){
+    var d=new Date(ui.cursor.y,ui.cursor.m+Number(el.getAttribute("data-n")),1);
+    ui.cursor={y:d.getFullYear(),m:d.getMonth()};render();
+  }
+  else if(act==="day"){openModal({type:"day",date:el.getAttribute("data-date"),confirmCancel:null})}
+  else if(act==="new"){openForm(el.getAttribute("data-kind"),el.getAttribute("data-date")||today(),null)}
+  else if(act==="close"||act==="overlay"){ui.modal=null;ui.resetStep=0;render()}
+  else if(act==="proximos"){openModal({type:"proximos"})}
+  else if(act==="folgas"){openModal({type:"folgas"})}
+  else if(act==="config"){ui.resetStep=0;openModal({type:"config"})}
+  else if(act==="ev-status"){
+    var id=Number(el.getAttribute("data-id")),st=el.getAttribute("data-s");
+    setEventStatus(id,st);
+    if(ui.modal&&ui.modal.type==="day"){ui.modal.confirmCancel=null;render()}
+    notice(st==="cancelado"?"Extra cancelado e seguintes renumerados."
+      :st==="concluido"?"Concluído e creditado na carteira.":"Evento reativado.");
+  }
+  else if(act==="ev-cancel-ask"){ui.modal.confirmCancel=Number(el.getAttribute("data-id"));renderModal()}
+  else if(act==="ev-cancel-back"){ui.modal.confirmCancel=null;renderModal()}
+  else if(act==="ev-edit"){
+    var ev=S.events.find(function(x){return x.id===Number(el.getAttribute("data-id"))});
+    if(ev)openForm(ev.kind,ev.date,ev);
+  }
+  else if(act==="ev-delete"){
+    var delId=Number(el.getAttribute("data-id"));
+    S.events=S.events.filter(function(x){return x.id!==delId});
+    S.finances=S.finances.filter(function(f){return f.eventId!==delId});
+    save();ui.modal=null;notice("Evento apagado. Extras renumerados.");
+  }
+  else if(act==="note-save"){
+    var date=el.getAttribute("data-date"),val=$("#day-note").value.trim();
+    if(val)S.dayNotes[date]=val;else delete S.dayNotes[date];
+    save();notice("Observação salva.");
+  }
+  else if(act==="fin-add"){
+    var descr=$("#fin-descr").value.trim().toUpperCase();
+    var value=centsOf($("#fin-value").value);
+    var err=$("#fin-err");
+    if(!descr){err.textContent="Informe a descrição do lançamento.";return}
+    if(!(value>0)){err.textContent="Informe um valor maior que zero.";return}
+    S.finances.push({id:nid(),date:$("#fin-date").value||today(),descr:descr,
+      obs:$("#fin-obs").value.trim(),type:el.getAttribute("data-type"),valueCents:value,eventId:null});
+    save();notice("Lançamento salvo na carteira.");
+  }
+  else if(act==="fin-del"){
+    S.finances=S.finances.filter(function(f){return f.id!==Number(el.getAttribute("data-id"))});
+    save();notice("Lançamento apagado.");
+  }
+  else if(act==="av-del"){
+    S.averbacoes=S.averbacoes.filter(function(a){return a.id!==Number(el.getAttribute("data-id"))});
+    save();render();notice("Averbação removida.");
+  }
+  else if(act==="example"){ui.showExample=!ui.showExample;updateAposentar()}
+  else if(act==="ppp-auto"){draft.pppStart="";updateAposentar()}
+  else if(act==="download-app"){downloadApp()}
+  else if(act==="download-ics"){downloadIcs()}
+  else if(act==="backup-export"){
+    download("ras-presente-backup.json",JSON.stringify(S,null,2),"application/json;charset=utf-8");
+    notice("Backup exportado. Guarde o arquivo.");
+  }
+  else if(act==="backup-import"){
+    var input=$("#import-file");if(input)input.click();
+  }
+  else if(act==="reset"){
+    var step=Number(el.getAttribute("data-step"));
+    if(step===3){
+      try{localStorage.removeItem(LS_KEY)}catch(err){}
+      S=defaultState();draft=null;onb={turma:"",date:""};
+      ui.modal=null;ui.resetStep=0;ui.tab="agenda";ui.notice="";
+      render();
+    }else{ui.resetStep=step;renderModal()}
+  }
+});
+document.addEventListener("change",function(e){
+  if(e.target.id!=="import-file")return;
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result));
+      if(!data||typeof data!=="object"||!data.settings||!Array.isArray(data.events))
+        throw new Error("formato");
+      var d=defaultState();
+      data.settings=Object.assign(d.settings,data.settings);
+      data.ppp=Object.assign(d.ppp,data.ppp||{});
+      S=Object.assign(d,data);
+      draft=null;save();ui.modal=null;
+      notice("Backup importado. Dados restaurados neste aparelho.");
+    }catch(err){
+      notice("Arquivo inválido: não é um backup do RAS Presente.");
+    }
+  };
+  reader.readAsText(file);
+});
+
+render();
+</script>
+</body>
+</html>
