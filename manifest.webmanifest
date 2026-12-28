@@ -1,0 +1,20 @@
+{
+  "background_color": "#0f172a",
+  "description": "Extras RAS e Segurança Presente, carteira e aposentadoria. Funciona offline, com os dados salvos no aparelho.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "RAS Presente — versão independente",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "RAS Presente",
+  "start_url": "./index.html",
+  "theme_color": "#4f46e5"
+}

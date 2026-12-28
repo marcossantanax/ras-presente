@@ -1,9 +1,17 @@
 <!doctype html>
+<!-- ras-app-version: 2026.12.28.1 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RAS Presente">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="icon" href="data:,">
 <title>RAS Presente — versão independente</title>
 <style>
@@ -159,6 +167,11 @@ nav.tabs svg{width:21px;height:21px}
 .mbox.ped{border-color:var(--warn);background:var(--warn-soft)}
 .mbox.gen{border-color:var(--ok);background:var(--ok-soft)}
 .err{color:var(--bad);font-size:12px;font-weight:900;text-transform:uppercase}
+.netpill{display:inline-block;border-radius:99px;padding:1px 7px;font-size:8.5px;font-weight:900;letter-spacing:.1em;vertical-align:1px;margin-left:6px}
+.netpill.on{background:var(--ok-soft);color:var(--ok)}
+.netpill.off{background:var(--warn-soft);color:var(--warn)}
+.updatebar{border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:14px;padding:12px;margin-bottom:12px}
+.updatebar p{margin:0 0 9px;font-size:12.5px;font-weight:800;line-height:1.5}
 h3.sec{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 9px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}button:active{transform:none}}
 </style>
@@ -168,10 +181,12 @@ h3.sec{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:upperc
 <script>
 "use strict";
 /* RAS Presente — versão independente.
-   Arquivo único: funciona sem conta e sem internet. Os dados ficam salvos
-   neste aparelho/navegador (localStorage). Use Configurações para baixar
-   o arquivo do app, exportar para a agenda do telefone (.ics) e fazer
-   backup dos dados. */
+   Instalável e offline: hospedado, instala pela tela inicial (manifesto +
+   ícones) e tenta registrar o service worker de assets/sw.js; baixado como
+   arquivo único (.html), abre e funciona sem internet. Os dados ficam
+   salvos neste aparelho/navegador (localStorage). Quando estiver online,
+   o app verifica se há versão nova (ao abrir e ao reconectar) e avisa. */
+var APP_VERSION="2026.12.28.1";
 var MONTHS=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];
 var KIND_LABEL={plantao:"Plantão",ras:"RAS",presente:"Presente",ferias:"Férias",le:"L.E.",dispensa:"Dispensa",outro:"Outro"};
 var LS_KEY="ras-presente-independente-v1";
@@ -185,7 +200,6 @@ function isIso(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||"")&&!isNaN(parseIso(s).g
 function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
 function diffDays(a,b){return Math.round((parseIso(b)-parseIso(a))/86400000)}
 function fmt(s){return isIso(s)?s.split("-").reverse().join("/"):"—"}
-function parseFlexibleDate(v){var t=String(v||"").trim();if(isIso(t))return t;var m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);var d,mo,y;if(m){d=+m[1];mo=+m[2];y=+m[3]}else{var digits=t.replace(/\D/g,"");if(digits.length===6){d=+digits.slice(0,2);mo=+digits.slice(2,4);y=+digits.slice(4)}else if(digits.length===8){d=+digits.slice(0,2);mo=+digits.slice(2,4);y=+digits.slice(4)}else return ""}if(y<100)y+=y<=30?2000:1900;var dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return "";return y+"-"+pad(mo)+"-"+pad(d)}
 function today(){return iso(new Date())}
 function brl(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function num(n){return Number(n).toLocaleString("pt-BR")}
@@ -220,7 +234,7 @@ function feriado(dateStr){
 /* ---------- estado ---------- */
 function defaultState(){return{
   settings:{turma:null,turmaSince:null,rasCents:60485,p8Cents:53200,p12Cents:68321,
-    folgasSaldo:0,dob:null,posse:null,gender:"M"},
+    folgasSaldo:0,dob:null,posse:null,gender:"M",updateUrl:""},
   events:[],finances:[],averbacoes:[],dayNotes:{},
   ppp:{specialStart:null,specialEnd:"2019-11-13",factor:1.4},nextId:1};
 }
@@ -239,6 +253,9 @@ function nid(){return S.nextId++}
 var ui={tab:"agenda",cursor:(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})(),
   modal:null,notice:"",resetStep:0,showExample:false};
 var draft=null; /* campos da aba Aposentar em digitação */
+var installPrompt=null; /* evento beforeinstallprompt, quando o navegador oferece instalar */
+var updateInfo=null; /* {version, html|null} quando há versão nova online */
+var lastUpdateCheck="";
 function initDraft(){
   draft={dob:S.settings.dob||"",posse:S.settings.posse||"",gender:S.settings.gender==="F"?"F":"M",
     avDesc:"",avDays:"",avPol:true,avStart:"",avEnd:"",
@@ -277,6 +294,18 @@ var ICONS={
   wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
   landmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18Z"/></svg>'};
 
+function netPill(){
+  return navigator.onLine
+    ? '<span class="netpill on">● ONLINE</span>'
+    : '<span class="netpill off">● OFFLINE</span>';
+}
+function updateBarHtml(){
+  return '<div class="updatebar" role="alert"><p>⬆ Nova versão do app disponível ('+esc(updateInfo.version)
+    +'). Seus dados ficam como estão.</p><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<button class="btn teal" data-act="update-now">'
+    +(updateInfo.html?"Baixar versão nova":"Atualizar agora")+'</button>'
+    +'<button class="btn grey" data-act="update-dismiss">Depois</button></div></div>';
+}
 function render(){
   var app=$("#app");
   if(!S.settings.turma||!S.settings.turmaSince){app.innerHTML=onboardingHtml();bindOnboarding();return}
@@ -288,7 +317,7 @@ function render(){
   var next=S.events.filter(function(e){return(e.kind==="ras"||e.kind==="presente")&&e.status==="ativo"&&e.date>=today()})
     .sort(function(a,b){return(a.date+a.startTime).localeCompare(b.date+b.startTime)})[0];
   var html='<header class="top"><div class="wrap"><div class="toprow">'
-    +'<div style="flex:1;min-width:0"><div class="brand">RAS PRESENTE · INDEPENDENTE</div>'
+    +'<div style="flex:1;min-width:0"><div class="brand">RAS PRESENTE'+netPill()+'</div>'
     +'<div class="next">'+(next?("Próximo: "+pad(nums[next.id]||0)+" "+esc(next.title)+" · "+fmt(next.date).slice(0,5)+" "+esc(next.startTime)):"Sem extra futuro lançado")+'</div></div>'
     +'<button class="iconbtn" data-act="proximos" aria-label="Próximos eventos">☰</button>'
     +'<button class="iconbtn folga" data-act="folgas" aria-label="Folga compensatória">🎁 '+S.settings.folgasSaldo+'</button>'
@@ -301,6 +330,7 @@ function render(){
       +stat("Acumulado",brl(value),false)+'</div>';
   }
   html+='</div></header><main class="wrap">';
+  if(updateInfo)html+=updateBarHtml();
   if(ui.notice)html+='<button class="toast" data-act="dismiss">'+esc(ui.notice)+' <span class="muted">(tocar p/ fechar)</span></button>';
   if(ui.tab==="agenda")html+=agendaHtml(nums);
   else if(ui.tab==="carteira")html+=carteiraHtml(nums);
@@ -330,7 +360,8 @@ function onboardingHtml(){
     +'<div><div class="brand">RAS PRESENTE · VERSÃO INDEPENDENTE</div>'
     +'<h1>Qual é a sua turma?</h1>'
     +'<p class="muted" style="font-weight:600">Hoje ('+fmt(today())+') é plantão da '+turmaOf(today())+' na sequência 24x72. '
-    +'Sem conta e sem internet: seus dados ficam neste aparelho.</p></div>'
+    +'Sem conta e sem internet: seus dados ficam neste aparelho. '
+    +'Depois de entrar, em ⚙ Configurações você instala no celular ou baixa a cópia offline.</p></div>'
     +'<div class="turmas" role="group" aria-label="Escolher a turma">';
   ["T1","T2","T3","T4"].forEach(function(t){
     h+='<button type="button" data-onb-turma="'+t+'" aria-pressed="'+(onb.turma===t)+'">Turma '+t.slice(1)+'</button>';
@@ -693,12 +724,37 @@ function configHtml(){
     +'<div><label class="lbl" for="cfg-p12">Valor Presente 12h (R$)</label><input class="inp" id="cfg-p12" type="number" step="0.01" min="0" value="'+(s.p12Cents/100)+'"></div>'
     +'<button class="btn block" id="cfg-values-save">Salvar valores</button></div>'
     +'<div style="border-top:1px solid var(--line);padding-top:13px" class="stack">'
+    +'<div><p class="lbl" style="color:var(--indigo)">Instalar e usar offline</p>'
+    +'<p class="small muted" style="font-weight:600;margin:0;line-height:1.6">'
+    +'Agora você está <b>'+(navigator.onLine?"online":"offline")+'</b> · versão '+APP_VERSION+'. '
+    +'Baixado, o app abre e funciona <b>100% sem internet</b>. Instalado a partir da versão publicada, '
+    +'também abre offline depois da primeira abertura online. Os dados ficam neste aparelho. '
+    +'Quando o sinal voltar, ele verifica sozinho se há versão nova e avisa aqui na tela.</p></div>'
+    +(installPrompt
+      ? '<button class="btn block teal" data-act="install-app">📲 Instalar no celular</button>'
+      : '<div class="note info"><b>Para instalar:</b> no Android (Chrome), menu ⋮ → <b>Instalar app</b> '
+        +'ou <b>Adicionar à tela inicial</b>. No iPhone (Safari), <b>Compartilhar</b> → '
+        +'<b>Adicionar à Tela de Início</b>. Se a opção não aparecer, baixe a cópia offline abaixo: '
+        +'ela funciona igual, sem instalar.</div>')
+    +'<div><label class="lbl" for="cfg-update-url">Endereço da versão online (p/ a cópia baixada se atualizar)</label>'
+    +'<div style="display:flex;gap:8px"><input class="inp" id="cfg-update-url" type="url" inputmode="url" '
+    +'placeholder="Ex.: https://seu-usuario.github.io/ras-presente/" value="'+esc(s.updateUrl||"")+'">'
+    +'<button class="btn" id="cfg-update-save">Salvar</button></div>'
+    +'<p class="tiny muted" style="font-weight:600;margin:6px 0 0;line-height:1.6">Cole o link onde o app '
+    +'está publicado (ex.: GitHub Pages). A cópia baixada usa esse endereço, quando online, para avisar '
+    +'e baixar a versão nova. Na versão hospedada a verificação é automática, sem preencher nada.</p></div>'
+    +'<button class="btn block ghost" data-act="check-update">🔄 Verificar atualização agora</button>'
+    +(lastUpdateCheck?'<p class="tiny muted up" style="margin:0">'+esc(lastUpdateCheck)+'</p>':"")
+    +'</div>'
+    +'<div style="border-top:1px solid var(--line);padding-top:13px" class="stack">'
     +'<div><p class="lbl" style="color:var(--indigo)">Usar fora daqui — sem conta, sem depender de ninguém</p>'
     +'<p class="small muted" style="font-weight:600;margin:0;line-height:1.6">'
     +(storageOk?"Os dados ficam salvos <b>neste aparelho/navegador</b>. ":"⚠ Este navegador não permitiu salvar; os dados valem só nesta sessão. ")
-    +'Baixe o arquivo do app e abra em qualquer celular ou computador: funciona sem internet. '
-    +'Para trocar de aparelho, exporte o backup aqui e importe lá.</p></div>'
-    +'<button class="btn block" data-act="download-app">⬇ Baixar o app (arquivo único .html)</button>'
+    +'Baixe o arquivo do app e abra em qualquer celular ou computador: funciona 100% sem internet. '
+    +'Atenção: a cópia baixada tem os dados dela, separados dos desta tela — para levar seus dados, '
+    +'exporte o backup aqui e importe lá (e o mesmo ao trocar de aparelho ou ao substituir o arquivo '
+    +'por uma versão nova).</p></div>'
+    +'<button class="btn block" data-act="download-app">⬇ Baixar cópia offline (arquivo único .html)</button>'
     +'<button class="btn block teal" data-act="download-ics">📅 Exportar p/ agenda do telefone (.ics, aviso 12h antes)</button>'
     +'<div class="row2"><button class="btn ghost" data-act="backup-export">Exportar backup</button>'
     +'<button class="btn ghost" data-act="backup-import">Importar backup</button></div>'
@@ -728,6 +784,12 @@ function bindConfig(){
   $("#cfg-since-save").addEventListener("click",function(){
     var v=$("#cfg-since").value;if(isIso(v)){S.settings.turmaSince=v;save();notice("Data da turma salva.")}
   });
+  var updSave=$("#cfg-update-save");
+  if(updSave)updSave.addEventListener("click",function(){
+    var v=$("#cfg-update-url").value.trim();
+    if(v&&!/^https:\/\//i.test(v)){notice("O endereço de atualização precisa começar com https://");return}
+    S.settings.updateUrl=v;save();notice(v?"Endereço de atualização salvo.":"Endereço de atualização apagado.");
+  });
   $("#cfg-values-save").addEventListener("click",function(){
     S.settings.rasCents=centsOf($("#cfg-ras").value);
     S.settings.p8Cents=centsOf($("#cfg-p8").value);
@@ -747,6 +809,7 @@ function downloadApp(){
      embutido (o corpo é só o contêiner que o script preenche). */
   var clone=document.documentElement.cloneNode(true);
   var app=clone.querySelector("#app");if(app)app.innerHTML="";
+  clone.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"]').forEach(function(el){el.remove()});
   download("ras-presente.html","<!doctype html>\n"+clone.outerHTML,"text/html;charset=utf-8");
   notice("Arquivo baixado: abra ras-presente.html em qualquer aparelho.");
 }
@@ -822,22 +885,19 @@ function birthday(dob,years){var d=parseIso(dob);d.setFullYear(d.getFullYear()+y
 function retirementCalc(dob,posse,gender,avTotal,avPol){
   if(!isIso(dob)||!isIso(posse)||posse<=dob)return null;
   var male=gender!=="F";
-  var reqTotal=(male?30:25)*365,reqPol=(male?25:15)*365,reqPolTrans=(male?20:15)*365,td=today();
+  var reqTotal=(male?30:25)*365,reqPol=(male?25:15)*365,td=today();
   var tempoDate=addDays(posse,Math.max(reqTotal-avTotal,reqPol-avPol));
-  var have2021=avTotal+Math.max(0,diffDays(posse,"2022-01-01"));
-  var pedagio=Math.ceil(0.2*Math.max(0,reqTotal-have2021));
-  var tempoDateB=addDays(posse,Math.max(reqTotal+pedagio-avTotal,reqPolTrans-avPol));
-  function find(minAge,tDate){
-    var cands=[td,tDate||tempoDate];if(minAge!==null)cands.push(birthday(dob,minAge));
+  function find(minAge){
+    var cands=[td,tempoDate];if(minAge!==null)cands.push(birthday(dob,minAge));
     return cands.sort().slice(-1)[0];
   }
-  var a=find(55),b=find(50,tempoDateB);
+  var a=find(male?55:52),b=find(male?50:47);
   var had90=avTotal+Math.max(0,diffDays(posse,"2022-01-01"))>=0.9*reqTotal;
   var c=had90?find(null):null;
   var entries=[["A",a],["B",b],["C",c]].filter(function(x){return x[1]})
     .sort(function(x,y){return x[1].localeCompare(y[1])});
   var serviceToday=Math.max(0,diffDays(posse,td));
-  return{a:a,b:b,c:c,had90:had90,tempoDate:tempoDate,pedagio:pedagio,reqTotal:reqTotal,reqPol:reqPol,
+  return{a:a,b:b,c:c,had90:had90,tempoDate:tempoDate,reqTotal:reqTotal,reqPol:reqPol,
     serviceToday:serviceToday,best:entries[0]?entries[0][1]:null,bestLabel:entries[0]?entries[0][0]:null,
     compulsoria:birthday(dob,75),
     faltam:function(d){return d?Math.max(0,diffDays(td,d)):null},
@@ -886,9 +946,9 @@ function aposentarHtml(){
   +'<div class="card"><p class="lbl" style="color:var(--text)">🛡 Dados aposentadoria</p>'
   +'<div class="row2">'
   +'<div><label class="lbl" for="ap-dob">Data de nascimento</label>'
-  + '<input class="inp" id="ap-dob" type="text" inputmode="numeric" placeholder="180180 ou 18/01/1980" value="'+esc(isIso(d.dob)?fmt(d.dob):d.dob)+'"><p class="tiny muted" id="ap-dob-hint" style="font-weight:600;margin:6px 0 0"></p></div>'
+  +'<input class="inp" id="ap-dob" type="date" value="'+esc(d.dob)+'"><p class="tiny muted" id="ap-dob-hint" style="font-weight:600;margin:6px 0 0"></p></div>'
   +'<div><label class="lbl" for="ap-posse">Posse na SEAP</label>'
-  + '<input class="inp" id="ap-posse" type="text" inputmode="numeric" placeholder="140614 ou 14/06/2014" value="'+esc(isIso(d.posse)?fmt(d.posse):d.posse)+'"><p class="tiny muted" id="ap-posse-hint" style="font-weight:600;margin:6px 0 0"></p></div></div>'
+  +'<input class="inp" id="ap-posse" type="date" value="'+esc(d.posse)+'"><p class="tiny muted" id="ap-posse-hint" style="font-weight:600;margin:6px 0 0"></p></div></div>'
   +'<p class="lbl" style="margin-top:13px">Gênero (trocar recalcula na hora)</p>'
   +'<div class="seg"><button type="button" id="ap-m" aria-pressed="'+(d.gender==="M")+'">Masculino</button>'
   +'<button type="button" id="ap-f" aria-pressed="'+(d.gender==="F")+'">Feminino</button></div>'
@@ -920,7 +980,7 @@ function aposentarHtml(){
   +'<div class="card" style="border:2px dashed var(--warn)" id="ppp-card"></div>'
   +'<p class="tiny muted" style="font-weight:600;line-height:1.65;margin:0">'
   +'<b>Regra básica:</b> policial penal que ingressou na carreira até 31/12/2021 pode se aposentar pela transição da '
-  +'EC 90/2021, art. 5º, §11º (cenário B): 50 anos + pedágio de 20% do tempo que faltava em 31/12/2021, com integralidade e paridade na opção formal; quem ingressou depois segue a '
+  +'EC 90/2021, art. 5º (cenário B), com integralidade e paridade na opção formal; quem ingressou depois segue a '
   +'LC 195/2021 (55 anos, cenário A). Tempo militar das Forças Armadas conta como natureza policial. '
   +'<b>Abono de permanência:</b> só a partir da data em que completar todos os requisitos e optar por continuar '
   +'trabalhando (LC 195/2021, art. 19) — é a mesma data da melhor previsão acima. Estimativa: confirme no RH/Rioprevidência.</p>'
@@ -929,8 +989,8 @@ function aposentarHtml(){
 
 function bindAposentar(){
   function on(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn)}
-  on("#ap-dob","input",function(e){draft.dob=parseFlexibleDate(e.target.value)||e.target.value;updateAposentar()});on("#ap-dob","blur",function(e){var v=parseFlexibleDate(e.target.value);if(v){draft.dob=v;e.target.value=fmt(v);updateAposentar()}});
-  on("#ap-posse","input",function(e){draft.posse=parseFlexibleDate(e.target.value)||e.target.value;updateAposentar()});on("#ap-posse","blur",function(e){var v=parseFlexibleDate(e.target.value);if(v){draft.posse=v;e.target.value=fmt(v);updateAposentar()}});
+  on("#ap-dob","input",function(e){draft.dob=e.target.value;updateAposentar()});
+  on("#ap-posse","input",function(e){draft.posse=e.target.value;updateAposentar()});
   on("#ap-m","click",function(){draft.gender="M";$("#ap-m").setAttribute("aria-pressed","true");$("#ap-f").setAttribute("aria-pressed","false");updateAposentar()});
   on("#ap-f","click",function(){draft.gender="F";$("#ap-f").setAttribute("aria-pressed","true");$("#ap-m").setAttribute("aria-pressed","false");updateAposentar()});
   on("#ap-save","click",function(){
@@ -1169,11 +1229,10 @@ function renderScenarios(calc,chain){
       +'</p></div>';
   }
   h+=scenarioHtml("Cenário A — Regra geral",calc.a,calc.faltam(calc.a),
-      d.gender==="F"?"55 anos · 25 de contribuição · 15 policial (LC 195/2021)":"55 anos · 30 de contribuição · 25 policial (LC 195/2021)")
+      d.gender==="F"?"52 anos · 25 de contribuição · 15 policial":"55 anos · 30 de contribuição · 25 policial")
     +scenarioHtml("Cenário B — EC nº 90/2021 (RJ)",calc.b,calc.faltam(calc.b),
-      (d.gender==="F"?"50 anos · 25 de contribuição · 15 policial"
-        :"50 anos · 30 de contribuição · 20 policial")
-      +" · pedágio de 20% ("+num(calc.pedagio)+" dias) · integralidade/paridade na opção")
+      d.gender==="F"?"47 anos · 25 de contribuição · 15 policial"
+        :"50 anos · 30 de contribuição · 25 policial · integralidade/paridade na opção")
     +scenarioHtml("Cenário C — EC nº 91/2022",calc.c,calc.faltam(calc.c),
       calc.had90?"Sem idade mínima — 90% do tempo total já cumpridos em 01/01/2022"
         :"Sem idade mínima, mas exige 90% do tempo total cumpridos em 01/01/2022 (não atingido nos dados atuais)")
@@ -1355,6 +1414,25 @@ document.addEventListener("click",function(e){
   }
   else if(act==="example"){ui.showExample=!ui.showExample;updateAposentar()}
   else if(act==="ppp-auto"){draft.pppStart="";updateAposentar()}
+  else if(act==="install-app"){
+    if(installPrompt){
+      installPrompt["prompt"]();
+      installPrompt.userChoice.then(function(r){
+        if(r&&r.outcome==="accepted"){installPrompt=null;notice("App instalado. Abra pelo ícone na tela inicial — funciona offline.");}
+      }).catch(function(){});
+    }
+  }
+  else if(act==="check-update"){checkForUpdate(true)}
+  else if(act==="update-dismiss"){updateInfo=null;render()}
+  else if(act==="update-now"){
+    if(updateInfo&&updateInfo.html){
+      download("ras-presente.html",updateInfo.html,"text/html;charset=utf-8");
+      updateInfo=null;
+      notice("Versão nova baixada. Substitua o arquivo antigo por este; se os dados não aparecerem, importe o backup.");
+    }else{
+      location.reload();
+    }
+  }
   else if(act==="download-app"){downloadApp()}
   else if(act==="download-ics"){downloadIcs()}
   else if(act==="backup-export"){
@@ -1397,7 +1475,78 @@ document.addEventListener("change",function(e){
   reader.readAsText(file);
 });
 
+/* ---------- offline / atualização automática ---------- */
+function versionNewer(a,b){
+  var pa=String(a).split("."),pb=String(b).split(".");
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){
+    var x=Number(pa[i])||0,y=Number(pb[i])||0;
+    if(x!==y)return x>y;
+  }
+  return false;
+}
+function checkForUpdate(manual){
+  if(!navigator.onLine){
+    if(manual){lastUpdateCheck="Sem internet agora. A verificação roda sozinha quando o sinal voltar.";render()}
+    return;
+  }
+  var url=S.settings.updateUrl||"";
+  var isFile=location.protocol==="file:";
+  if(isFile&&!url){
+    if(manual){
+      lastUpdateCheck="Cópia baixada: cole em Configurações o endereço da versão online para ela se atualizar sozinha.";
+      render();
+    }
+    return;
+  }
+  /* Hospedado: busca a própria página. Baixado: busca o endereço salvo.
+     Só age se encontrar o marcador de versão e ele for mais novo. */
+  fetch(url||"",{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.text();
+  }).then(function(html){
+    var m=html.match(/ras-app-version:\s*([0-9]+(?:\.[0-9]+)*)/);
+    var now=new Date();
+    lastUpdateCheck="Última verificação: "+pad(now.getHours())+":"+pad(now.getMinutes())
+      +(m?(versionNewer(m[1],APP_VERSION)?" · versão nova encontrada":" · você já está na versão mais nova")
+         :" · não deu para confirmar a versão no endereço");
+    if(m&&versionNewer(m[1],APP_VERSION)){
+      updateInfo={version:m[1],html:(isFile||url)?html:null};
+      ui.notice="";
+    }
+    if(manual||updateInfo)render();
+  }).catch(function(){
+    if(manual){
+      lastUpdateCheck="Não consegui verificar agora (sem acesso ao endereço). Tente de novo quando estiver online.";
+      render();
+    }
+  });
+}
+window.addEventListener("online",function(){
+  notice("Internet de volta. Verificando atualização…");
+  checkForUpdate(false);
+});
+window.addEventListener("offline",function(){
+  notice("Sem internet — o app continua funcionando offline, dados neste aparelho.");
+});
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();installPrompt=e;
+  if(ui.modal&&ui.modal.type==="config")renderModal();
+});
+window.addEventListener("appinstalled",function(){
+  installPrompt=null;notice("App instalado. Abra pelo ícone na tela inicial — funciona offline.");
+});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  /* Publicado com sw.js na raiz (ex.: GitHub Pages), controla a página
+     e abre offline. Onde o sw.js da raiz não é servido (prévia), tenta o
+     de assets/ e, se o escopo não permitir, falha em silêncio: vale a
+     cópia baixada offline. */
+  navigator.serviceWorker.register("sw.js").catch(function(){
+    return navigator.serviceWorker.register("data:application/javascript;base64,LyogUkFTIFByZXNlbnRlIOKAlCBzZXJ2aWNlIHdvcmtlci4KICAgUmVkZSBwcmltZWlybyAocGFyYSBwZWdhciBhdHVhbGl6YcOnw6NvIHF1YW5kbyBlc3RpdmVyIG9ubGluZSksCiAgIGNhY2hlIGNvbW8gcmVzZXJ2YSAocGFyYSBhYnJpciBzZW0gaW50ZXJuZXQpLgogICBPYnNlcnZhw6fDo286IHNlcnZpY2Ugd29ya2VyIHPDsyBjb250cm9sYSBhIHBhc3RhIGRlIG9uZGUgw6kgc2VydmlkbwogICAob3UgYWNpbWEsIHNlIG8gc2Vydmlkb3IgZW52aWFyIFNlcnZpY2UtV29ya2VyLUFsbG93ZWQpLiBPbmRlIGlzc28KICAgbsOjbyBmb3IgcG9zc8OtdmVsLCBhIGPDs3BpYSBiYWl4YWRhIGVtIGFycXVpdm8gw7puaWNvICguaHRtbCkgw6kgYSBxdWUKICAgZ2FyYW50ZSBvIHVzbyAxMDAlIG9mZmxpbmUuICovCnZhciBDQUNIRSA9ICJyYXMtcHJlc2VudGUtdjIwMjYuMTIuMjguMSI7CnZhciBDT1JFID0gWyIuLi9pbmRleC5odG1sIiwgIi4uLyIsICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsICJpY29uLTE5Mi5wbmciLCAiaWNvbi01MTIucG5nIl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogaXRlbSBvcGNpb25hbCAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoCiAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChlLnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKCIuLi9pbmRleC5odG1sIik7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK",{scope:"./"});
+  }).catch(function(){});
+}
 render();
+checkForUpdate(false);
+setInterval(function(){checkForUpdate(false)},60*60*1000);
 </script>
 </body>
 </html>
